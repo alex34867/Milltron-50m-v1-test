@@ -1,0 +1,76 @@
+{
+  "checkpoint": "checkpoints/milltron-50m-v1-test.best.pt",
+  "metadata": {
+    "name": "Milltron 50m-v1-test",
+    "format_version": 1,
+    "parameter_count": 49994240,
+    "training_config": {
+      "seq_len": 128,
+      "batch_size": 8,
+      "grad_accum_steps": 2,
+      "max_steps": 300,
+      "learning_rate": 0.00015,
+      "min_lr_ratio": 0.1,
+      "warmup_steps": 30,
+      "weight_decay": 0.1,
+      "grad_clip": 1.0,
+      "eval_interval": 50,
+      "eval_batches": 16,
+      "log_interval": 10,
+      "save_interval": 50,
+      "seed": 46,
+      "mixed_precision": true
+    },
+    "data_stats": {
+      "seq_len": 128,
+      "vocab_size": 4096,
+      "profile": "focus",
+      "synthetic_train_examples_generated": 18000,
+      "synthetic_valid_examples_generated": 1500,
+      "dailydialog_train_examples_windows": 0,
+      "dailydialog_valid_examples_windows": 0,
+      "dailydialog_test_examples_windows": 0,
+      "train": {
+        "examples_available": 18000,
+        "examples_used": 18000,
+        "examples_skipped_too_long": 0,
+        "blocks": 5207,
+        "tokens_total": 666496,
+        "supervised_target_tokens": 319411,
+        "mean_chars_per_example": 91.6,
+        "by_source_used": {
+          "synthetic": 18000
+        },
+        "by_source_skipped": {}
+      },
+      "valid": {
+        "examples_available": 1500,
+        "examples_used": 1500,
+        "examples_skipped_too_long": 0,
+        "blocks": 436,
+        "tokens_total": 55808,
+        "supervised_target_tokens": 26812,
+        "mean_chars_per_example": 92.3,
+        "by_source_used": {
+          "synthetic": 1500
+        },
+        "by_source_skipped": {}
+      },
+      "elapsed_seconds": 1.1
+    },
+    "created_utc": "2026-12-26T07:11:41.275293+00:00",
+    "step": 50,
+    "tokens_seen": 102400,
+    "val_loss": 0.09078715557420343,
+    "is_best": true
+  },
+  "device": "mps",
+  "cases": [],
+  "validation": {
+    "loss": 0.09121704364772627,
+    "perplexity": 1.0955067522384108,
+    "token_accuracy": 0.9564747128151574,
+    "tokens": 26812
+  },
+  "elapsed_seconds": 14.6
+}

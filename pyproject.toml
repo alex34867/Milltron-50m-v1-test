@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "milltron-50m-v1-test"
+version = "0.1.0"
+description = "Milltron 50m-v1-test: a 50M-parameter English chat model trained from scratch in pure PyTorch."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.6",
+  "tokenizers>=0.22,<1.0",
+  "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+
+[project.scripts]
+milltron-chat = "chatlm.chat:main"
+milltron-train = "chatlm.train:main"
+milltron-eval = "chatlm.evaluate:main"
+milltron-build-data = "chatlm.build_data:main"
+
+[tool.setuptools.packages.find]
+include = ["chatlm*"]

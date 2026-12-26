@@ -1,0 +1,19 @@
+.venv/
+.cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+*.egg-info/
+*.tmp
+start_chat.terminal
+
+# Local training / validation caches. Only the small evaluation set ships.
+data/*
+!data/eval_cases.jsonl
+
+# Only the final checkpoint ships; intermediate weights and training states stay local.
+checkpoints/*
+!checkpoints/milltron-50m-v1-test.best.pt
+
+reports/legacy/
