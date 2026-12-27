@@ -50,7 +50,8 @@ python -m chatlm.chat \
 
 交互命令：`/help`、`/reset`、`/temp <value>`（0 为贪心解码）、`/exit`。
 在 macOS/Linux 下也可以运行仓库里的 `./start_chat.command`；它会使用同目录的
-`.venv`。
+`.venv`。想一次性完成环境安装并启动，可以运行 `./install_and_chat.command`
+（第一次运行会下载依赖）。
 
 ## 示例对话
 

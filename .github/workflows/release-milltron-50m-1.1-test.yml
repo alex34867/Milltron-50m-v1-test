@@ -1,0 +1,88 @@
+name: Publish Milltron-50M-1.1-test release
+
+on:
+  push:
+    tags:
+      - "Milltron-50M-1.1-test"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  RELEASE_TAG: Milltron-50M-1.1-test
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out the tagged commit
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Build deployment archive and checksums
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          git archive --format=zip --prefix="${RELEASE_TAG}/" \
+            -o "dist/${RELEASE_TAG}-deploy.zip" HEAD
+          cp checkpoints/milltron-50m-v1-test.best.pt \
+            "dist/${RELEASE_TAG}.best.pt"
+          cd dist
+          sha256sum "${RELEASE_TAG}-deploy.zip" "${RELEASE_TAG}.best.pt" > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          ls -lh
+
+      - name: Create or update GitHub Release
+        id: publish
+        run: |
+          set +e
+          if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
+            gh release upload "${RELEASE_TAG}" dist/* --clobber
+            rc=$?
+            if [ "$rc" -eq 0 ]; then
+              gh release edit "${RELEASE_TAG}" \
+                --title "${RELEASE_TAG}" \
+                --notes-file RELEASE_NOTES.md
+              rc=$?
+            fi
+          else
+            gh release create "${RELEASE_TAG}" dist/* \
+              --title "${RELEASE_TAG}" \
+              --notes-file RELEASE_NOTES.md \
+              --target "${GITHUB_SHA}"
+            rc=$?
+          fi
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          exit "$rc"
+
+      - name: Record publish status on release-status branch
+        if: always()
+        run: |
+          set -euo pipefail
+          status_branch="release-status-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git checkout -B "$status_branch" origin/main
+          status="failed"
+          if [ "${{ steps.publish.outputs.rc }}" = "0" ]; then
+            status="published"
+          fi
+          cat > RELEASE_STATUS.json <<EOF
+          {
+            "release": "${RELEASE_TAG}",
+            "status": "${status}",
+            "commit": "${GITHUB_SHA}",
+            "run_id": "${GITHUB_RUN_ID}",
+            "run_url": "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}",
+            "release_url": "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/releases/tag/${RELEASE_TAG}",
+            "recorded_at": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          }
+          EOF
+          git add RELEASE_STATUS.json
+          git commit -m "Record ${RELEASE_TAG} release status: ${status}"
+          git push origin "HEAD:${status_branch}"
