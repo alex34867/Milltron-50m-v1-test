@@ -8,9 +8,10 @@ __pycache__/
 *.tmp
 start_chat.terminal
 
-# Local training / validation caches. Only the small evaluation set ships.
+# Local training / validation caches. Only the two small evaluation sets ship.
 data/*
 !data/eval_cases.jsonl
+!data/eval_memory.jsonl
 
 # Only the final checkpoint ships; intermediate weights and training states stay local.
 checkpoints/*

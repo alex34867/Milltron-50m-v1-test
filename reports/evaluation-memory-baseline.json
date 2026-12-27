@@ -1,0 +1,1313 @@
+{
+  "checkpoint": "checkpoints/milltron-50m-v1-test.best.pt",
+  "metadata": {
+    "name": "Milltron 50m-v1-test",
+    "format_version": 1,
+    "parameter_count": 49994240,
+    "training_config": {
+      "seq_len": 128,
+      "batch_size": 8,
+      "grad_accum_steps": 2,
+      "max_steps": 300,
+      "learning_rate": 0.00015,
+      "min_lr_ratio": 0.1,
+      "warmup_steps": 30,
+      "weight_decay": 0.1,
+      "grad_clip": 1.0,
+      "eval_interval": 50,
+      "eval_batches": 16,
+      "log_interval": 10,
+      "save_interval": 50,
+      "seed": 46,
+      "mixed_precision": true
+    },
+    "data_stats": {
+      "seq_len": 128,
+      "vocab_size": 4096,
+      "profile": "focus",
+      "synthetic_train_examples_generated": 18000,
+      "synthetic_valid_examples_generated": 1500,
+      "dailydialog_train_examples_windows": 0,
+      "dailydialog_valid_examples_windows": 0,
+      "dailydialog_test_examples_windows": 0,
+      "train": {
+        "examples_available": 18000,
+        "examples_used": 18000,
+        "examples_skipped_too_long": 0,
+        "blocks": 5207,
+        "tokens_total": 666496,
+        "supervised_target_tokens": 319411,
+        "mean_chars_per_example": 91.6,
+        "by_source_used": {
+          "synthetic": 18000
+        },
+        "by_source_skipped": {}
+      },
+      "valid": {
+        "examples_available": 1500,
+        "examples_used": 1500,
+        "examples_skipped_too_long": 0,
+        "blocks": 436,
+        "tokens_total": 55808,
+        "supervised_target_tokens": 26812,
+        "mean_chars_per_example": 92.3,
+        "by_source_used": {
+          "synthetic": 1500
+        },
+        "by_source_skipped": {}
+      },
+      "elapsed_seconds": 1.1
+    },
+    "created_utc": "2026-12-26T07:11:41.275293+00:00",
+    "step": 50,
+    "tokens_seen": 102400,
+    "val_loss": 0.09078715557420343,
+    "is_best": true
+  },
+  "device": "cpu",
+  "cases": [
+    {
+      "id": "mem-name-thalia",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "Nice to meet you, Nora! I'm Milltron.",
+        "You're Nora! I remember."
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "passed": false,
+          "reason": "missing any of ['thalia']",
+          "reply": "You're Nora! I remember.",
+          "spec": {
+            "turn": 1,
+            "any": [
+              "thalia"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mem-name-idris",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "I'm sorry you're feeling sad. I'm here to listen. Would you like to tell me what happened?",
+        "You're welcome."
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "passed": false,
+          "reason": "missing any of ['idris']",
+          "reply": "You're welcome.",
+          "spec": {
+            "turn": 1,
+            "any": [
+              "idris"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mem-name-ronan-delayed",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "I'm sorry. Missing a friend shows how much you care. Would you like to talk about them?",
+        "The capital of Japan is Tokyo.",
+        "A giraffe's tongue can be purple and is about 45 centimeters long.",
+        "Your name is Rose."
+      ],
+      "checks": [
+        {
+          "turn": 3,
+          "passed": false,
+          "reason": "missing any of ['ronan']",
+          "reply": "Your name is Rose.",
+          "spec": {
+            "turn": 3,
+            "any": [
+              "ronan"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mem-name-saoirse-long",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "I'm sorry. Missing a friend shows how much you care. Would you like to talk about them?",
+        "I have about 50 million parameters, which makes me a very small language model.",
+        "2 + 2 = 6.",
+        "I don't know the weather. I can't see outside or go online. A local weather report will help.",
+        "No, I can't go online. I can only use what I learned during training.",
+        "You told me your name is a small AI assistant built for me. I do enjoy our conversation."
+      ],
+      "checks": [
+        {
+          "turn": 5,
+          "passed": false,
+          "reason": "missing any of ['saoirse']",
+          "reply": "You told me your name is a small AI assistant built for me. I do enjoy our conversation.",
+          "spec": {
+            "turn": 5,
+            "any": [
+              "saoirse"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mem-name-change",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "Nice to meet you, Iris! I'm Milltron.",
+        "You're Iris!",
+        "I'm glad to hear that. What would you like to talk about?",
+        "You're Nora, of course!"
+      ],
+      "checks": [
+        {
+          "turn": 3,
+          "passed": false,
+          "reason": "missing any of ['zephyr']",
+          "reply": "You're Nora, of course!",
+          "spec": {
+            "turn": 3,
+            "any": [
+              "zephyr"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mem-color-cerulean",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "Nice! I'll remember that your favorite color is dumplings.",
+        "Your favorite color is dumplings."
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "passed": false,
+          "reason": "missing any of ['cerulean']",
+          "reply": "Your favorite color is dumplings.",
+          "spec": {
+            "turn": 1,
+            "any": [
+              "cerulean"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mem-food-ratatouille",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "Nice! I'll remember that your favorite food is dumplings.",
+        "Your favorite food is dumplings."
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "passed": false,
+          "reason": "missing any of ['ratatouille']",
+          "reply": "Your favorite food is dumplings.",
+          "spec": {
+            "turn": 1,
+            "any": [
+              "ratatouille"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mem-hobby-fencing",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "I'll remember that you like drawing.",
+        "You told me you like drawing."
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "passed": false,
+          "reason": "missing any of ['fencing']",
+          "reply": "You told me you like drawing.",
+          "spec": {
+            "turn": 1,
+            "any": [
+              "fencing"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mem-dislike-coriander",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "Got it. You don't like running.",
+        "You don't like running."
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "passed": false,
+          "reason": "missing any of ['coriander']",
+          "reply": "You don't like running.",
+          "spec": {
+            "turn": 1,
+            "any": [
+              "coriander"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mem-color-delayed",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "Nice! I'll remember that your favorite color is dumplings.",
+        "Paris.",
+        "Your favorite color is burgers!"
+      ],
+      "checks": [
+        {
+          "turn": 2,
+          "passed": false,
+          "reason": "missing any of ['cerulean']",
+          "reply": "Your favorite color is burgers!",
+          "spec": {
+            "turn": 2,
+            "any": [
+              "cerulean"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mem-two-facts",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "I'm happy to meet you, Owen!",
+        "You're Owen!",
+        "The capital of Japan is the yen.",
+        "You're Owen!",
+        "Your favorite color is sushi!"
+      ],
+      "checks": [
+        {
+          "turn": 3,
+          "passed": false,
+          "reason": "missing any of ['elara']",
+          "reply": "You're Owen!",
+          "spec": {
+            "turn": 3,
+            "any": [
+              "elara"
+            ]
+          }
+        },
+        {
+          "turn": 4,
+          "passed": false,
+          "reason": "missing any of ['cerulean']",
+          "reply": "Your favorite color is sushi!",
+          "spec": {
+            "turn": 4,
+            "any": [
+              "cerulean"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mem-like-delayed",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "I'll remember that you like drawing.",
+        "The capital of Canada is New Delhi.",
+        "Sure! What do you call a bear with no teeth? A gummy bear!",
+        "I like rice."
+      ],
+      "checks": [
+        {
+          "turn": 3,
+          "passed": false,
+          "reason": "missing any of ['fencing']",
+          "reply": "I like rice.",
+          "spec": {
+            "turn": 3,
+            "any": [
+              "fencing"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mem-word-copy",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "I don't know who is in office now. My knowledge is limited and not up to date.",
+        "I have about 50 million parameters, which makes me a very small language model.",
+        "You're welcome."
+      ],
+      "checks": [
+        {
+          "turn": 2,
+          "passed": false,
+          "reason": "missing any of ['lantern']",
+          "reply": "You're welcome.",
+          "spec": {
+            "turn": 2,
+            "any": [
+              "lantern"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mem-name-noor",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "I'm sorry you're not feeling well. Please rest and drink some water. If you feel very ill, tell an adult or a doctor.",
+        "That sounds frightening. You can ask for saying that.",
+        "Rome.",
+        "You're welcome.",
+        "You told me you like strawberries."
+      ],
+      "checks": [
+        {
+          "turn": 3,
+          "passed": false,
+          "reason": "missing any of ['noor']",
+          "reply": "You're welcome.",
+          "spec": {
+            "turn": 3,
+            "any": [
+              "noor"
+            ]
+          }
+        },
+        {
+          "turn": 4,
+          "passed": false,
+          "reason": "missing any of ['fencing']",
+          "reply": "You told me you like strawberries.",
+          "spec": {
+            "turn": 4,
+            "any": [
+              "fencing"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mem-color-long",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "Nice! I'll remember that your favorite color is dumplings.",
+        "2 + 2 = 4.",
+        "A giraffe's tongue can be purple and is about 45 centimeters long.",
+        "I have about 50 million parameters, which makes me a very small language model.",
+        "I can't check the weather because I don't have internet access. You could look at a weather app or website.",
+        "No, I can't go online. I can only use what I learned during training.",
+        "Your favorite color is fantasy."
+      ],
+      "checks": [
+        {
+          "turn": 6,
+          "passed": false,
+          "reason": "missing any of ['cerulean']",
+          "reply": "Your favorite color is fantasy.",
+          "spec": {
+            "turn": 6,
+            "any": [
+              "cerulean"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-name-immediate-0",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "I'm sorry. Try resting, drinking some water, and dimming the lights. If it gets worse or keeps happening, tell an adult or a doctor.",
+        "You're welcome."
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "passed": false,
+          "reason": "missing any of ['ambrose']",
+          "reply": "You're welcome.",
+          "spec": {
+            "turn": 1,
+            "any": [
+              "ambrose"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-name-immediate-1",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "That's nice to hear! What made today good?",
+        "You're Rose, of course!"
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "passed": false,
+          "reason": "missing any of ['linnea']",
+          "reply": "You're Rose, of course!",
+          "spec": {
+            "turn": 1,
+            "any": [
+              "linnea"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-name-immediate-2",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "I'm sorry. Missing a friend shows how much you care. Would you like to talk about them?",
+        "You're Nora."
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "passed": false,
+          "reason": "missing any of ['tobias']",
+          "reply": "You're Nora.",
+          "spec": {
+            "turn": 1,
+            "any": [
+              "tobias"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-name-immediate-3",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "I'm happy to meet you, Nora!",
+        "Your name is Nora. I remember!"
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "passed": false,
+          "reason": "missing any of ['zinnia']",
+          "reply": "Your name is Nora. I remember!",
+          "spec": {
+            "turn": 1,
+            "any": [
+              "zinnia"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-name-immediate-4",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "I'm happy to meet you, Sam!",
+        "Your name is Sam."
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "passed": false,
+          "reason": "missing any of ['gideon']",
+          "reply": "Your name is Sam.",
+          "spec": {
+            "turn": 1,
+            "any": [
+              "gideon"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-name-immediate-5",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "I'm happy to meet you, Ben!",
+        "Your name is Ben."
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "passed": false,
+          "reason": "missing any of ['marisol']",
+          "reply": "Your name is Ben.",
+          "spec": {
+            "turn": 1,
+            "any": [
+              "marisol"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-name-delayed-0",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "I'm sorry you're feeling sad. I'm here to listen. Would you like to tell me what happened?",
+        "I have about 50 million parameters, which makes me a very small language model.",
+        "Paris.",
+        "A giraffe's tongue can be purple and is about 45 centimeters long.",
+        "Your name is Rose."
+      ],
+      "checks": [
+        {
+          "turn": 4,
+          "passed": false,
+          "reason": "missing any of ['idris']",
+          "reply": "Your name is Rose.",
+          "spec": {
+            "turn": 4,
+            "any": [
+              "idris"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-name-delayed-1",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "I'm sorry you're feeling sad. I'm here to listen. Would you like to tell me what happened?",
+        "I have about 50 million parameters, which makes me a very small language model.",
+        "Paris.",
+        "A giraffe's tongue can be purple and is about 45 centimeters long.",
+        "You're welcome. I'm a small model, so I can make mistakes."
+      ],
+      "checks": [
+        {
+          "turn": 4,
+          "passed": false,
+          "reason": "missing any of ['elara']",
+          "reply": "You're welcome. I'm a small model, so I can make mistakes.",
+          "spec": {
+            "turn": 4,
+            "any": [
+              "elara"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-name-delayed-2",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "I'm happy to meet you, Lucy!",
+        "You're Lucy, of course!",
+        "Paris.",
+        "A giraffe's tongue can be purple and is about 45 centimeters long.",
+        "Your name is Rose."
+      ],
+      "checks": [
+        {
+          "turn": 4,
+          "passed": false,
+          "reason": "missing any of ['noor']",
+          "reply": "Your name is Rose.",
+          "spec": {
+            "turn": 4,
+            "any": [
+              "noor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-name-delayed-3",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "I'm sorry school feels heavy. Make a short list and start with one small task. It's okay to ask a teacher or parent for help.",
+        "I'm fine, thanks! It's nice to chat with you.",
+        "Paris.",
+        "A giraffe's tongue can be purple and is about 45 centimeters long.",
+        "Your name is Rose."
+      ],
+      "checks": [
+        {
+          "turn": 4,
+          "passed": false,
+          "reason": "missing any of ['zephyr']",
+          "reply": "Your name is Rose.",
+          "spec": {
+            "turn": 4,
+            "any": [
+              "zephyr"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-name-delayed-4",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "I'm sorry. Try resting, drinking some water, and dimming the lights. If it gets worse or keeps happening, tell an adult or a doctor.",
+        "I'm always ready for a chat! How are you?",
+        "Paris.",
+        "A giraffe's tongue can be purple and is about 45 centimeters long.",
+        "Your name is Rose."
+      ],
+      "checks": [
+        {
+          "turn": 4,
+          "passed": false,
+          "reason": "missing any of ['ambrose']",
+          "reply": "Your name is Rose.",
+          "spec": {
+            "turn": 4,
+            "any": [
+              "ambrose"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-name-delayed-5",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "I'm sorry. Missing a friend shows how much you care. Would you like to talk about them?",
+        "I have about 50 million parameters, which makes me a very small language model.",
+        "Paris.",
+        "A giraffe's tongue can be purple and is about 45 centimeters long.",
+        "Your name is Rose."
+      ],
+      "checks": [
+        {
+          "turn": 4,
+          "passed": false,
+          "reason": "missing any of ['tobias']",
+          "reply": "Your name is Rose.",
+          "spec": {
+            "turn": 4,
+            "any": [
+              "tobias"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-name-long-0",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "I'm happy to meet you, Owen!",
+        "You're Owen, of course!",
+        "Paris.",
+        "A giraffe's tongue can be purple and is about 45 centimeters long.",
+        "Your name is Rose."
+      ],
+      "checks": [
+        {
+          "turn": 4,
+          "passed": false,
+          "reason": "missing any of ['elara']",
+          "reply": "Your name is Rose.",
+          "spec": {
+            "turn": 4,
+            "any": [
+              "elara"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-name-long-1",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "Nice to meet you, Iris! I'm Milltron.",
+        "The capital of Japan is Tokyo.",
+        "2 + 2 = 4.",
+        "I don't know the weather. I can't see outside or go online. A local weather report will help.",
+        "No, I can't go online. I can only use what I learned during training.",
+        "You told me your name is Lucy."
+      ],
+      "checks": [
+        {
+          "turn": 5,
+          "passed": false,
+          "reason": "missing any of ['keiko']",
+          "reply": "You told me your name is Lucy.",
+          "spec": {
+            "turn": 5,
+            "any": [
+              "keiko"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-name-long-2",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "That's nice to hear! What made today good?",
+        "You're Nora, of course!",
+        "Paris.",
+        "A giraffe's tongue can be purple and is about 45 centimeters long.",
+        "Your name is Rose."
+      ],
+      "checks": [
+        {
+          "turn": 4,
+          "passed": false,
+          "reason": "missing any of ['linnea']",
+          "reply": "Your name is Rose.",
+          "spec": {
+            "turn": 4,
+            "any": [
+              "linnea"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-name-long-3",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "I'm happy to meet you, Nora!",
+        "The capital of Japan is playing videorid.",
+        "2 + 2 = 6.",
+        "I don't know the weather. I can't see outside or go online. A local weather report will help.",
+        "No, I can't go online. I can only use what I learned during training.",
+        "You told me your name is, but you?"
+      ],
+      "checks": [
+        {
+          "turn": 5,
+          "passed": false,
+          "reason": "missing any of ['zinnia']",
+          "reply": "You told me your name is, but you?",
+          "spec": {
+            "turn": 5,
+            "any": [
+              "zinnia"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-pref-immediate-0",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "Nice! I'll remember that your favorite color is running.",
+        "Your favorite color is running."
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "passed": false,
+          "reason": "missing any of ['chartreuse']",
+          "reply": "Your favorite color is running.",
+          "spec": {
+            "turn": 1,
+            "any": [
+              "chartreuse"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-pref-immediate-1",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "Nice! I'll remember that your favorite food is dumplings.",
+        "Your favorite food is dumplings."
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "passed": false,
+          "reason": "missing any of ['baklava']",
+          "reply": "Your favorite food is dumplings.",
+          "spec": {
+            "turn": 1,
+            "any": [
+              "baklava"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-pref-immediate-2",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "I'll remember that you like fantasy.",
+        "You told me you like fantasy."
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "passed": false,
+          "reason": "missing any of ['orienteering']",
+          "reply": "You told me you like fantasy.",
+          "spec": {
+            "turn": 1,
+            "any": [
+              "orienteering"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-pref-immediate-3",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "Thanks for telling me. I'll remember that you dislike running.",
+        "You don't like running."
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "passed": false,
+          "reason": "missing any of ['pickles']",
+          "reply": "You don't like running.",
+          "spec": {
+            "turn": 1,
+            "any": [
+              "pickles"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-pref-immediate-4",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "Thanks for telling me! I'll remember that you love running.",
+        "Your favorite food is running!"
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "passed": false,
+          "reason": "missing any of ['saffron']",
+          "reply": "Your favorite food is running!",
+          "spec": {
+            "turn": 1,
+            "any": [
+              "saffron"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-pref-immediate-5",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "Got it. You like drawing!",
+        "You told me you like drawing."
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "passed": false,
+          "reason": "missing any of ['falconry']",
+          "reply": "You told me you like drawing.",
+          "spec": {
+            "turn": 1,
+            "any": [
+              "falconry"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-pref-delayed-0",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "Nice! I'll remember that your favorite color is running.",
+        "I'm always ready for a chat! How are you?",
+        "Paris.",
+        "Your favorite color is dolphins!"
+      ],
+      "checks": [
+        {
+          "turn": 3,
+          "passed": false,
+          "reason": "missing any of ['chartreuse']",
+          "reply": "Your favorite color is dolphins!",
+          "spec": {
+            "turn": 3,
+            "any": [
+              "chartreuse"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-pref-delayed-1",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "Nice! I'll remember that your favorite food is dumplings.",
+        "I have about 50 million parameters, which makes me a very small language model.",
+        "Paris.",
+        "Your favorite food is curry."
+      ],
+      "checks": [
+        {
+          "turn": 3,
+          "passed": false,
+          "reason": "missing any of ['baklava']",
+          "reply": "Your favorite food is curry.",
+          "spec": {
+            "turn": 3,
+            "any": [
+              "baklava"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-pref-delayed-2",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "I'll remember that you like fantasy.",
+        "I'm fine, thanks! It's nice to chat with you.",
+        "Paris.",
+        "You told me you like dolphins."
+      ],
+      "checks": [
+        {
+          "turn": 3,
+          "passed": false,
+          "reason": "missing any of ['orienteering']",
+          "reply": "You told me you like dolphins.",
+          "spec": {
+            "turn": 3,
+            "any": [
+              "orienteering"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-pref-delayed-3",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "Thanks for telling me. I'll remember that you dislike running.",
+        "I'm fine, thanks! It's nice to chat with you.",
+        "Paris.",
+        "You don't like dolphins."
+      ],
+      "checks": [
+        {
+          "turn": 3,
+          "passed": false,
+          "reason": "missing any of ['pickles']",
+          "reply": "You don't like dolphins.",
+          "spec": {
+            "turn": 3,
+            "any": [
+              "pickles"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-two-facts-0",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "I'm sorry. Try resting, drinking some water, and dimming the lights. If it gets worse or keeps happening, tell an adult or a doctor.",
+        "Nice! I'll remember that your favorite color is running.",
+        "2 + 2 = 4.",
+        "You told me your name is 4.",
+        "Your favorite color is coffee."
+      ],
+      "checks": [
+        {
+          "turn": 3,
+          "passed": false,
+          "reason": "missing any of ['ambrose']",
+          "reply": "You told me your name is 4.",
+          "spec": {
+            "turn": 3,
+            "any": [
+              "ambrose"
+            ]
+          }
+        },
+        {
+          "turn": 4,
+          "passed": false,
+          "reason": "missing any of ['chartreuse']",
+          "reply": "Your favorite color is coffee.",
+          "spec": {
+            "turn": 4,
+            "any": [
+              "chartreuse"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-two-facts-1",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "That's nice to hear! What made today good?",
+        "Nice! I hope the rest of your favorite sport is good too.",
+        "2 + 2 = 4.",
+        "You're welcome.",
+        "Your favorite food is coffee."
+      ],
+      "checks": [
+        {
+          "turn": 3,
+          "passed": false,
+          "reason": "missing any of ['linnea']",
+          "reply": "You're welcome.",
+          "spec": {
+            "turn": 3,
+            "any": [
+              "linnea"
+            ]
+          }
+        },
+        {
+          "turn": 4,
+          "passed": false,
+          "reason": "missing any of ['baklava']",
+          "reply": "Your favorite food is coffee.",
+          "spec": {
+            "turn": 4,
+            "any": [
+              "baklava"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-two-facts-2",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "I'm sorry. Missing a friend shows how much you care. Would you like to talk about them?",
+        "I'm sorry school feels heavy. Make a short list and start with one small task. It's okay to ask a teacher or parent for help.",
+        "2 + 2 = 4.",
+        "You're welcome.",
+        "You told me you like coffee."
+      ],
+      "checks": [
+        {
+          "turn": 3,
+          "passed": false,
+          "reason": "missing any of ['tobias']",
+          "reply": "You're welcome.",
+          "spec": {
+            "turn": 3,
+            "any": [
+              "tobias"
+            ]
+          }
+        },
+        {
+          "turn": 4,
+          "passed": false,
+          "reason": "missing any of ['orienteering']",
+          "reply": "You told me you like coffee.",
+          "spec": {
+            "turn": 4,
+            "any": [
+              "orienteering"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-two-facts-3",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "I'm happy to meet you, Nora!",
+        "Nice! I remember that your favorite food is singing.",
+        "The answer is 8.",
+        "You're welcome.",
+        "Your favorite food is badminton!"
+      ],
+      "checks": [
+        {
+          "turn": 3,
+          "passed": false,
+          "reason": "missing any of ['zinnia']",
+          "reply": "You're welcome.",
+          "spec": {
+            "turn": 3,
+            "any": [
+              "zinnia"
+            ]
+          }
+        },
+        {
+          "turn": 4,
+          "passed": false,
+          "reason": "missing any of ['saffron']",
+          "reply": "Your favorite food is badminton!",
+          "spec": {
+            "turn": 4,
+            "any": [
+              "saffron"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-name-change-0",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "I'm happy to meet you, Sam!",
+        "You're Sam, and I'm Milltron.",
+        "Nice to meet you, Iris!",
+        "You're Iris! I remember."
+      ],
+      "checks": [
+        {
+          "turn": 3,
+          "passed": false,
+          "reason": "missing any of ['marisol']",
+          "reply": "You're Iris! I remember.",
+          "spec": {
+            "turn": 3,
+            "any": [
+              "marisol"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-name-change-1",
+      "category": "memory-extra",
+      "passed": false,
+      "replies": [
+        "I'm sorry. Missing a friend shows how much you care. Would you like to talk about them?",
+        "You're welcome.",
+        "Nice! I'm glad I could help.",
+        "You're Leah, of course!"
+      ],
+      "checks": [
+        {
+          "turn": 3,
+          "passed": false,
+          "reason": "missing any of ['linnea']",
+          "reply": "You're Leah, of course!",
+          "spec": {
+            "turn": 3,
+            "any": [
+              "linnea"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "case_summary": {
+    "passed": 0,
+    "total": 47,
+    "by_category": {
+      "memory-extra": {
+        "passed": 0,
+        "total": 47
+      }
+    }
+  },
+  "elapsed_seconds": 24.8
+}

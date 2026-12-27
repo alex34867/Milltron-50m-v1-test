@@ -1,0 +1,72 @@
+{
+  "checkpoint": "checkpoints/milltron-50m-v1-test.best.pt",
+  "metadata": {
+    "name": "Milltron 50m-v1-test",
+    "format_version": 1,
+    "parameter_count": 49994240,
+    "training_config": {
+      "seq_len": 384,
+      "batch_size": 2,
+      "grad_accum_steps": 4,
+      "max_steps": 300,
+      "learning_rate": 3e-05,
+      "min_lr_ratio": 0.1,
+      "warmup_steps": 20,
+      "weight_decay": 0.1,
+      "grad_clip": 1.0,
+      "eval_interval": 50,
+      "eval_batches": 32,
+      "log_interval": 10,
+      "save_interval": 100,
+      "seed": 50,
+      "mixed_precision": true
+    },
+    "data_stats": {
+      "seq_len": 384,
+      "train": {
+        "examples_available": 8000,
+        "examples_used": 8000,
+        "examples_skipped_too_long": 0,
+        "blocks": 1268,
+        "tokens_total": 486912,
+        "supervised_target_tokens": 228874,
+        "mean_chars_per_example": 143.5,
+        "by_source_used": {
+          "memory-curriculum": 3000,
+          "synthetic": 4000,
+          "guardrail-identity": 1000
+        },
+        "by_source_skipped": {}
+      },
+      "valid": {
+        "examples_available": 700,
+        "examples_used": 700,
+        "examples_skipped_too_long": 0,
+        "blocks": 121,
+        "tokens_total": 46464,
+        "supervised_target_tokens": 21876,
+        "mean_chars_per_example": 157.7,
+        "by_source_used": {
+          "guardrail-identity": 100,
+          "synthetic": 300,
+          "memory-curriculum": 300
+        },
+        "by_source_skipped": {}
+      }
+    },
+    "created_utc": "2026-12-27T01:59:40.910182+00:00",
+    "step": 300,
+    "tokens_seen": 921600,
+    "val_loss": 0.09326808128745816,
+    "is_best": true
+  },
+  "device": "mps",
+  "cases": [],
+  "validation": {
+    "loss": 0.08828102576708659,
+    "perplexity": 1.0922950419520234,
+    "token_accuracy": 0.9594075699396599,
+    "tokens": 21876
+  },
+  "elapsed_seconds": 6.0
+}

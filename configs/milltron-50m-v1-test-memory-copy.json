@@ -1,0 +1,32 @@
+{
+  "name": "Milltron 50m-v1-test",
+  "model": {
+    "vocab_size": 4096,
+    "d_model": 512,
+    "n_layers": 14,
+    "n_heads": 8,
+    "ffn_hidden": 1544,
+    "max_seq_len": 512,
+    "rope_theta": 10000.0,
+    "dropout": 0.0,
+    "norm_eps": 1e-05,
+    "initializer_range": 0.02
+  },
+  "training": {
+    "seq_len": 384,
+    "batch_size": 2,
+    "grad_accum_steps": 4,
+    "max_steps": 800,
+    "learning_rate": 0.00015,
+    "min_lr_ratio": 0.1,
+    "warmup_steps": 50,
+    "weight_decay": 0.1,
+    "grad_clip": 1.0,
+    "eval_interval": 50,
+    "eval_batches": 32,
+    "log_interval": 10,
+    "save_interval": 100,
+    "seed": 48,
+    "mixed_precision": true
+  }
+}

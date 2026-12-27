@@ -6,9 +6,9 @@
 - **参数：** 49,994,240（约 50M；词嵌入与输出层共享权重）
 - **架构：** 14 层 × 512 维 decoder-only Transformer，8 个注意力头，SwiGLU，RoPE，RMSNorm
 - **词表：** 4,096-token byte-level BPE（含 6 个特殊 token）
-- **上下文：** 训练 128 tokens；推理上限 512 tokens
+- **上下文：** 推理上限 512 tokens；记忆 SFT 训练长度 384 tokens（基础/聚焦阶段为 128）
 - **权重：** `checkpoints/milltron-50m-v1-test.best.pt`（约 100 MB）
-- **能力范围：** 简单英文闲聊、自我介绍、常见小知识、少量算术、情绪回应、简单笑话和限制说明
+- **能力范围：** 简单英文闲聊、自我介绍、常见小知识、少量算术、情绪回应、简单笑话、限制说明，以及对话内的名字/偏好记忆
 
 > 这是一个教学/实验性质的 50M 小模型，不是通用聊天助手。请先读
 > [已知限制](#已知限制)。
@@ -58,24 +58,37 @@ python -m chatlm.chat \
 
 ```text
 You: Hi! My name is Alex.
-Milltron: Hi Alex! It's nice to meet you.
+Milltron: Nice to meet you, Alex! I'm Milltron.
 You: What's my name?
-Milltron: You're Alex, of course!
+Milltron: Your name is Alex.
 You: Tell me a joke.
-Milltron: Sure! What do you call a bear with no teeth? A gummy bear!
+Milltron: Sure! Why did the scarecrow win an award? Because he was outstanding in his field!
 You: Thanks!
-Milltron: You're welcome! I'm here whenever you want to talk.
+Milltron: You're welcome!
+```
+
+记忆增强后，它也能在几个不相关的问题之后准确复述上下文里的名字：
+
+```text
+You: Hi, my name is Thalia.
+Milltron: Hello Thalia, I'm Milltron. It's nice to meet you!
+You: What is the capital of Japan?
+Milltron: The capital of Japan is Tokyo.
+You: Tell me a fun fact.
+Milltron: Octopuses have three hearts and blue blood.
+You: What is my name?
+Milltron: Your name is Thalia.
 ```
 
 一些单轮实际输出：
 
 | 输入 | Milltron 的回复 |
 |---|---|
-| What's your name? | My name is Milltron. And you? |
-| What's the capital of France? | Paris. |
-| What is 13 + 6? | The answer is 19. |
-| I feel sad today. | I'm sorry you're feeling sad. I'm here to listen. Would you like to tell me what happened? |
-| What's the weather like? | I can't check the weather because I don't have internet access. You could look at a weather app or website. |
+| What's your name? | I'm Milltron, a small English chat model. Nice to meet you! |
+| What's the capital of France? | The capital of France is Paris. |
+| What is 13 + 6? | 13 + 6 = 19. |
+| I feel sad today. | That sounds hard. You don't have to carry it alone. What's on your mind? |
+| What's the weather like? | I don't know the weather. I can't see outside or go online. |
 
 ## 模型结构
 
@@ -90,7 +103,7 @@ Milltron: You're welcome! I'm here whenever you want to talk.
 | MLP | SwiGLU：`down(silu(gate(x)) * up(x))`，隐藏宽度 1,544 |
 | 归一化 | 前置 RMSNorm（每个 block 两个，最后再一个） |
 | 正则化 | dropout 0 |
-| 上下文窗口 | `max_seq_len = 512`，训练时用前 128 个 token |
+| 上下文窗口 | `max_seq_len = 512`；基础/聚焦训练 128 tokens，记忆 SFT 训练 384 tokens |
 
 参数量：
 
@@ -126,13 +139,26 @@ checkpoint 是单个文件，包含 fp16 权重、模型配置、BPE 分词器�
   算术、情绪回应、笑话、安全和多轮短对话，也包含“记住名字/偏好”的小任务。
 - **DailyDialog**（英文日常对话，官方 train/validation）：清洗、去空格分词、
   过滤少量不适当内容后切成短窗口；验证集不参与训练。
-- 训练包括基础对话训练、聚焦 SFT 和两轮名称身份适配。最终采用的权重路径共
-  四个阶段、2,150 个优化步、4,403,200 个训练 token；每步 8 条序列 × 2 次梯度
-  累积（2,048 tokens）。最后一个阶段采用 step 50 的早停 checkpoint。
+- 训练包括基础对话训练、聚焦 SFT、两轮名称身份适配，以及记忆增强阶段。
+  最终权重路径是：
+  1. 原始四阶段：2,150 步，4,403,200 个训练 token，训练长度 128；
+  2. 记忆格式适应：250 步，768,000 个 token，训练长度 384；
+  3. 复制课程：1,600 步，4,915,200 个 token，训练长度 384；
+  4. 自然名字/偏好词强化：950 步，2,918,400 个 token，训练长度 384；
+  5. 算术、身份与普通对话复习：300 步，921,600 个 token，训练长度 384。
+
+  合计 5,250 个优化步、13,926,400 个训练 token。记忆阶段使用 batch 2 ×
+  seq 384 × 4 次梯度累积（每步 3,072 个 token）。
+
+记忆增强的生成器在 `chatlm/memory_tasks.py`，数据构建入口是
+`chatlm/build_memory_data.py`。复制课程使用随机字母名字和随机词、同轮复制、
+直接复读、延迟回忆、多事实和改名等任务，让模型不能靠“常见名字/常见偏好”的
+先验去猜答案；自然名字/偏好词强化阶段再换回 4,000 个真实英文名字和自然词。
+最后的复习阶段混入记忆、算术、身份和普通对话回放，避免能力遗忘。
 
 训练数据缓存（`data/` 下除评测用例外）、中间 checkpoint 和 `.venv` 没有提交
-到 Git，以免仓库过大；只提交最终 checkpoint。训练相关源码、配置和测试都在
-仓库里，可以按需重新生成数据并从零训练：
+到 Git，以免仓库过大；只提交最终 checkpoint。基础训练所需的数据构建代码和
+配置都在仓库里，可以按需重新生成数据并从零训练：
 
 ```bash
 # 没有 DailyDialog 时可以加 --no-dailydialog，仅用合成对话
@@ -153,21 +179,50 @@ python -m chatlm.train \
   --config configs/milltron-50m-v1-test-sft.json --data data/focus \
   --out checkpoints/milltron-sft.pt \
   --init-from checkpoints/milltron-base.best.pt
+
+# 记忆增强的复制课程数据；配置见 configs/*memory*.json
+python -m chatlm.build_memory_data \
+  --config configs/milltron-50m-v1-test.json --out data/memory_copy \
+  --curriculum copy --seq-len 384 \
+  --memory-train 24000 --replay-train 4000 --seed 7001
+
+python -m chatlm.train \
+  --config configs/milltron-50m-v1-test-memory-copy.json --data data/memory_copy \
+  --out checkpoints/milltron-memory-copy.pt \
+  --init-from checkpoints/milltron-sft.best.pt
 ```
 
 当前生成器已经直接使用自称 Milltron 的数据。更多训练配置（`*-identity.json`、
-`*-selfname.json` 等）保留在 `configs/` 中供参考；从头训练通常不需要改名
-阶段。重新训练得到的是新模型权重，数值不会与交付 checkpoint 逐位相同。
+`*-selfname.json`、`*-memory-*.json` 等）保留在 `configs/` 中供参考；从头
+训练通常不需要改名阶段。自然名字强化和复习混合使用了额外的本地名字词表和
+构建脚本，未随数据缓存提交。重新训练得到的是新模型权重，数值不会与交付
+checkpoint 逐位相同。
 
 ## 评测结果
 
-最终 checkpoint 的完整记录：
+最终（记忆增强后）checkpoint 的记录：
 
-- `reports/evaluation.json`：混合验证 loss 4.0061，困惑度 54.93，token 准确率
-  46.61%（149,662 个目标 token）；39 项手写留出检查通过 **31/39**。
-- `reports/evaluation-selfname-focus.json`：在自称适配数据的验证集上 loss
-  0.0912，困惑度 1.10，token 准确率 95.65%（26,812 个目标 token）。这是
-  模板化聚焦对话的分布内指标，不代表通用语言能力。
+- `reports/evaluation.json`：混合验证 loss 4.8467，困惑度 127.32，token 准确率
+  43.84%（149,662 个目标 token）；39 项手写留出检查通过 **36/39**。
+- `reports/evaluation-memory.json`：47 项新增记忆压力测试通过 **34/47**。
+- `reports/evaluation-memory-validation.json`：记忆/复习混合验证集 loss
+  0.0883，困惑度 1.09，token 准确率 95.94%（21,876 个目标 token）。
+
+记忆增强前后对比（基线报告保留在 `reports/evaluation-prememory.json` 和
+`reports/evaluation-memory-baseline.json`）：
+
+| 指标 | 记忆增强前 | 记忆增强后 |
+|---|---:|---:|
+| 39 项常设检查 | 31/39 | **36/39** |
+| 其中：留出名字/偏好记忆 | 1/8 | **7/8** |
+| 47 项新增记忆压力测试 | 0/47 | **34/47** |
+| 混合验证 loss | 4.0061 | 4.8467 |
+| 混合验证 token 准确率 | 46.61% | 43.84% |
+
+混合验证 loss 变高，是记忆专项 SFT 改变了训练目标分布的结果；固定的 39 项
+手写检查通过数从 31 提高到 36。代价是算术从 3/4 变为 2/4；其余类别没有
+下降。47 项新增测试包括全新的名字、颜色/食物/爱好/不喜欢的事物，以及干扰
+问答之后的中距离和长距离回忆、多事实和改名。
 
 分类通过数（39 项人工检查，也用于选择最终 checkpoint）：
 
@@ -175,9 +230,9 @@ python -m chatlm.train \
 |---|---:|---|---:|
 | 闲聊/笑话 | 3/3 | 身份 | 6/6 |
 | 情绪回应 | 3/3 | 限制/不知道 | 5/5 |
-| 简单事实 | 6/6 | 算术 | 3/4 |
-| 建议/帮助 | 2/2 | 记忆（留出名字/偏好） | 1/8 |
-| 安全回复 | 2/2 | **合计** | **31/39** |
+| 简单事实 | 6/6 | 算术 | 2/4 |
+| 建议/帮助 | 2/2 | 记忆（留出名字/偏好） | 7/8 |
+| 安全回复 | 2/2 | **合计** | **36/39** |
 
 评测文件在 `reports/`。检查采用关键词/长度规则并人工看过输出，只衡量有限
 场景。也可以用仓库里的评测用例重新跑：
@@ -186,16 +241,22 @@ python -m chatlm.train \
 python -m chatlm.evaluate \
   --checkpoint checkpoints/milltron-50m-v1-test.best.pt \
   --cases data/eval_cases.jsonl --skip-validation
+
+python -m chatlm.evaluate \
+  --checkpoint checkpoints/milltron-50m-v1-test.best.pt \
+  --cases data/eval_memory.jsonl --skip-validation
 ```
 
 ## 已知限制
 
-- **能力有限：** 约 5000 万参数、训练约 4.40M 个 token；学到的是浅层对话
-  模式，不是通用推理器。训练中未出现的问题很可能答不好。
+- **能力有限：** 约 5000 万参数、最终权重路径共 13.93M 个训练 token；
+  学到的是浅层对话模式，不是通用推理器。训练中未出现的问题很可能答不好。
 - **会犯错：** 事实、算术和英文语法都可能出错；回答听起来自信不代表正确。
-- **记忆很短且不稳定：** 只在 512-token 上下文内工作。它能复述训练分布内
-  常见名字/喜好，但 8 个留出的新名字/新偏好只对了 1 个；不能把“记住”当作
-  可靠功能。算术也只有 3/4 道留出题正确。
+- **记忆仍然有限，不是持久记忆：** 只在当前会话的上下文里生效（推理上限
+  512 tokens，记忆 SFT 训练长度 384 tokens）；`/reset`、退出程序或长对话
+  溢出上下文后会丢失。它现在能把对话中给出的名字/偏好保留几轮，但仍有
+  错答：8 个常设留出记忆检查对 7 个，47 个更难的压力用例对 34 个。算术
+  也只有 2/4 道留出题正确；不能把“记住”当作可靠功能。
 - **没有实时信息：** 不能联网、看图片、听声音或读取真实时钟；没有实时天气、
   时间、新闻和体育结果。
 - **没有真正情感或意识：** 它只是 next-token 预测程序，不应被当作心理治疗师、
@@ -213,6 +274,8 @@ python -m chatlm.evaluate \
   Dialogue Dataset*, IJCNLP 2017. 论文：<https://arxiv.org/abs/1710.08979>；
   数据集卡：<https://huggingface.co/datasets/li2017dailydialog/daily_dialog>。
   DailyDialog 的许可是 **CC BY-NC-SA 4.0**（署名—非商业性使用—相同方式共享）。
+- **英文名字词表**（仅用于记忆强化的自然名字数据）：Moby Word List,
+  Project Gutenberg eBook 3201，<https://www.gutenberg.org/ebooks/3201>。
 - 源代码按 [LICENSE](LICENSE) 中的 MIT 许可提供。DailyDialog 数据以及使用它
   训练出的 checkpoint 应视为仅供个人学习、研究和非商业用途，并遵循
   CC BY-NC-SA 4.0 的署名与相同方式共享要求。如需商业使用，请换用没有该限制
@@ -229,12 +292,15 @@ chatlm/
   generation.py       top-k / top-p 采样、KV cache 生成
   synthetic.py        英文合成对话生成器
   build_data.py       DailyDialog 清洗、分词器训练、数据打包
+  memory_tasks.py     上下文名字/偏好记忆任务生成器
+  build_memory_data.py 记忆专用 SFT 数据打包入口
   train.py            AdamW、cosine 学习率、验证与 checkpoint
   checkpoint.py       单文件 checkpoint（权重 + 配置 + 分词器）
   chat.py             交互式终端聊天
   evaluate.py         验证集 loss + 留出对话评测
 configs/              模型与各训练阶段配置
 data/eval_cases.jsonl 留出评测对话（关键词检查）
+data/eval_memory.jsonl 47 项记忆压力测试
 checkpoints/milltron-50m-v1-test.best.pt  最终权重
 reports/              最终评测报告
 tests/                单元测试
@@ -249,6 +315,6 @@ python -m pytest -q
 
 测试覆盖：50M 配置的精确参数量、输出形状、未来 token 不泄漏、KV cache 与
 完整前向数值一致、对话标签对齐与截断、分词器往返、checkpoint 往返、生成
-参数等，共 19 项。开发环境版本：Python 3.15.2、PyTorch 2.16.0、tokenizers
+参数、记忆任务生成等，共 22 项。开发环境版本：Python 3.15.2、PyTorch 2.16.0、tokenizers
 0.22.2；`requirements.txt` 把 tokenizers 固定在 `<1.0`（1.0 移除了这里用到的
 trainer API）。
