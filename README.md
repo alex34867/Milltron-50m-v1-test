@@ -18,6 +18,70 @@
 要求：Python 3.10+、能安装 PyTorch。没有 GPU 也能用 CPU 运行；有 Apple
 Silicon MPS 或 NVIDIA CUDA 时会自动使用。
 
+macOS 与 Windows 共用同一个
+[GitHub Release 部署包](https://github.com/alex34867/Milltron-50m-v1-test/releases/tag/Milltron-50M-1.1-test)：
+`Milltron-50M-1.1-test-deploy.zip`。仓库当前是私有仓库，下载前需要登录有访问
+权限的 GitHub 账号。没有单独的 Windows/macOS 原生安装包。
+
+### macOS 安装（从 Releases 下载）
+
+1. 如尚未安装 Python，从 <https://www.python.org/downloads/macos/> 安装
+   Python 3.10 或更新版本，并在「终端」运行 `python3 --version` 确认。
+2. 打开 [GitHub Releases](https://github.com/alex34867/Milltron-50m-v1-test/releases/tag/Milltron-50M-1.1-test)
+   页面，下载 `Milltron-50M-1.1-test-deploy.zip` 并解压。进入解压后的
+   `Milltron-50M-1.1-test` 文件夹（里面应能看到 `README.md` 和 `checkpoints`）。
+3. 打开「终端」进入该目录并启动一键脚本（下面路径换成你的实际解压位置）：
+
+   ```bash
+   cd ~/Downloads/Milltron-50M-1.1-test
+   chmod +x install_and_chat.command
+   ./install_and_chat.command
+   ```
+
+   也可以在 Finder 中双击 `install_and_chat.command`。如果 macOS 提示
+   “无法验证开发者”，请右键该文件选择「打开」，或到
+   「系统设置 → 隐私与安全性」点「仍要打开」。
+4. 第一次运行会创建 `.venv`、联网安装依赖并启动聊天。以后再启动时运行：
+
+   ```bash
+   ./start_chat.command
+   ```
+
+### Windows 安装（从 Releases 下载）
+
+1. 从 <https://www.python.org/downloads/windows/> 安装 Python 3.10 或更新
+   版本。安装时勾选 **Add python.exe to PATH**；打开 PowerShell 运行
+   `py -3 --version` 确认安装成功。
+2. 打开 [GitHub Releases](https://github.com/alex34867/Milltron-50m-v1-test/releases/tag/Milltron-50M-1.1-test)
+   页面，下载同一个 `Milltron-50M-1.1-test-deploy.zip`，右键选择「全部解压缩」。
+   进入解压后包含 `README.md` 和 `checkpoints` 的
+   `Milltron-50M-1.1-test` 文件夹。
+3. 在文件夹空白处按住 Shift 右键，选择「在终端中打开」（或打开 PowerShell
+   并用 `cd` 进入该目录），然后依次运行：
+
+   ```powershell
+   py -3 -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+   .\.venv\Scripts\python.exe -m chatlm.chat --checkpoint checkpoints\milltron-50m-v1-test.best.pt
+   ```
+
+   如果系统没有 `py` 命令，请把 `py -3` 换成 `python` 或 `python3`。如果
+   PowerShell 阻止激活虚拟环境，可以不用激活，直接运行上面的
+   `.\.venv\Scripts\python.exe` 命令（如需激活，可先在当前窗口运行
+   `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`，再运行
+   `.\.venv\Scripts\Activate.ps1`）。
+4. 以后要再次启动，在同一个文件夹中运行：
+
+   ```powershell
+   .\.venv\Scripts\python.exe -m chatlm.chat --checkpoint checkpoints\milltron-50m-v1-test.best.pt
+   ```
+
+   Windows 目前没有 `.bat` 一键脚本。
+
+### 从源码克隆安装
+
+如果已经配置好 Git 和 Python，也可以直接克隆仓库：
+
 ```bash
 git clone git@github.com:alex34867/Milltron-50m-v1-test.git
 cd Milltron-50m-v1-test
@@ -31,7 +95,8 @@ python -m chatlm.chat --checkpoint checkpoints/milltron-50m-v1-test.best.pt
 
 Windows PowerShell 的激活命令是 `.venv\Scripts\Activate.ps1`。如果仓库已设为
 公开，也可以使用 HTTPS 地址
-`https://github.com/alex34867/Milltron-50m-v1-test.git` 克隆。
+`https://github.com/alex34867/Milltron-50m-v1-test.git` 克隆。下载过 Release
+部署包的用户不需要再克隆；直接按上面的 macOS/Windows 教程操作即可。
 
 也可以用可编辑安装：
 
@@ -49,9 +114,8 @@ python -m chatlm.chat \
 ```
 
 交互命令：`/help`、`/reset`、`/temp <value>`（0 为贪心解码）、`/exit`。
-在 macOS/Linux 下也可以运行仓库里的 `./start_chat.command`；它会使用同目录的
-`.venv`。想一次性完成环境安装并启动，可以运行 `./install_and_chat.command`
-（第一次运行会下载依赖）。
+在 macOS/Linux 下，手动创建好 `.venv` 后也可以运行仓库里的
+`./start_chat.command`；`./install_and_chat.command` 会先安装依赖再启动。
 
 ## 示例对话
 
@@ -306,6 +370,7 @@ checkpoints/milltron-50m-v1-test.best.pt  最终权重
 reports/              最终评测报告
 tests/                单元测试
 start_chat.command    macOS/Linux 启动脚本（需要先建好 .venv）
+install_and_chat.command  macOS/Linux 一键创建 .venv、安装依赖并启动
 ```
 
 ## 测试
