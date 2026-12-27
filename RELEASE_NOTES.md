@@ -20,6 +20,9 @@
 
 - `Milltron-50M-1.1-test-deploy.zip`：完整可移植部署包，包含源码、配置、评测、
   README、一键启动脚本和最终 checkpoint。解压后即可使用。
+- `Milltron-50M-1.1-test-windows-x64.zip`：Windows 10/11 64 位便携版，已捆绑
+  Python 3.12.10、PyTorch 2.16.0 CPU、tokenizers、numpy 和全部依赖。解压后
+  双击 `start_milltron.bat`，不需要安装 Python，也不需要联网下载依赖。
 - `Milltron-50M-1.1-test.best.pt`：仅最终权重（约 100 MB），已有源码环境的
   用户可以只下载这个文件。
 - `SHA256SUMS.txt`：以上文件的 SHA-256 校验和。
@@ -48,6 +51,16 @@ python -m chatlm.chat --checkpoint checkpoints/milltron-50m-v1-test.best.pt
 ```
 
 CPU、Apple Silicon MPS 和 NVIDIA CUDA 会自动选择；没有 GPU 也能运行。
+
+## Windows 便携版（无需安装 Python）
+
+1. 下载并全部解压 `Milltron-50M-1.1-test-windows-x64.zip`。
+2. 进入解压出的 `Milltron-50M-1.1-test-windows-x64` 文件夹。
+3. 双击 `start_milltron.bat`，等几秒出现 `You:` 后输入英文问题，`/exit` 退出。
+
+如果 Windows 提示“Windows 已保护你的电脑”，点「更多信息 → 仍要运行」。这个
+便携版要求 Windows 10/11 64 位，使用 CPU 版 PyTorch；首次启动只读取本地文件。
+更详细的说明在便携包内的 `README-WINDOWS.txt` 和 README 的「快速开始」。
 
 ## 验证
 

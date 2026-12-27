@@ -15,13 +15,17 @@
 
 ## 快速开始
 
-要求：Python 3.10+、能安装 PyTorch。没有 GPU 也能用 CPU 运行；有 Apple
-Silicon MPS 或 NVIDIA CUDA 时会自动使用。
+除 Windows 便携版外，需要 Python 3.10+、能安装 PyTorch。没有 GPU 也能用 CPU
+运行；有 Apple Silicon MPS 或 NVIDIA CUDA 时会自动使用。仓库当前是私有仓库，
+下载前需要登录有访问权限的 GitHub 账号。
 
-macOS 与 Windows 共用同一个
-[GitHub Release 部署包](https://github.com/alex34867/Milltron-50m-v1-test/releases/tag/Milltron-50M-1.1-test)：
-`Milltron-50M-1.1-test-deploy.zip`。仓库当前是私有仓库，下载前需要登录有访问
-权限的 GitHub 账号。没有单独的 Windows/macOS 原生安装包。
+当前 [GitHub Release](https://github.com/alex34867/Milltron-50m-v1-test/releases/tag/Milltron-50M-1.1-test)
+提供两个部署附件：
+
+- `Milltron-50M-1.1-test-deploy.zip`：macOS/Linux 部署包（需要系统已安装 Python）。
+- `Milltron-50M-1.1-test-windows-x64.zip`：Windows 10/11 64 位便携版，已捆绑
+  Python 3.12.10、PyTorch 2.16.0 CPU、tokenizers、numpy 和全部依赖，不需要安装
+  Python。
 
 ### macOS 安装（从 Releases 下载）
 
@@ -47,7 +51,24 @@ macOS 与 Windows 共用同一个
    ./start_chat.command
    ```
 
-### Windows 安装（从 Releases 下载）
+### Windows 安装（便携版，推荐，无需安装 Python）
+
+1. 打开 [GitHub Releases](https://github.com/alex34867/Milltron-50m-v1-test/releases/tag/Milltron-50M-1.1-test)
+   页面，下载 `Milltron-50M-1.1-test-windows-x64.zip`，右键选择「全部解压缩」。
+2. 进入解压后的 `Milltron-50M-1.1-test-windows-x64` 文件夹，双击
+   `start_milltron.bat`。
+3. 等几秒后出现 `You:` 提示即可输入英文问题；输入 `/exit` 退出。这个版本
+   自带 Python 和依赖，不需要联网安装，也不需要管理员权限。
+
+如果 Windows 提示“Windows 已保护你的电脑”，点「更多信息 → 仍要运行」。
+如果双击后闪退，可以右键 `start_milltron.bat` 选择「在终端中运行」查看错误。
+也可以在同一个文件夹打开 PowerShell 后手动启动：
+
+```powershell
+.\python\python.exe -m chatlm.chat --checkpoint checkpoints\milltron-50m-v1-test.best.pt
+```
+
+### Windows 手动安装（可选，使用系统 Python）
 
 1. 从 <https://www.python.org/downloads/windows/> 安装 Python 3.10 或更新
    版本。安装时勾选 **Add python.exe to PATH**；打开 PowerShell 运行
@@ -76,7 +97,8 @@ macOS 与 Windows 共用同一个
    .\.venv\Scripts\python.exe -m chatlm.chat --checkpoint checkpoints\milltron-50m-v1-test.best.pt
    ```
 
-   Windows 目前没有 `.bat` 一键脚本。
+   这个手动方式没有一键脚本；如果不想自己安装 Python，请使用上面的 Windows
+   便携版。
 
 ### 从源码克隆安装
 
@@ -368,6 +390,7 @@ data/eval_cases.jsonl 留出评测对话（关键词检查）
 data/eval_memory.jsonl 47 项记忆压力测试
 checkpoints/milltron-50m-v1-test.best.pt  最终权重
 reports/              最终评测报告
+windows_portable/     Windows x64 便携版构建脚本、启动批处理与说明
 tests/                单元测试
 start_chat.command    macOS/Linux 启动脚本（需要先建好 .venv）
 install_and_chat.command  macOS/Linux 一键创建 .venv、安装依赖并启动

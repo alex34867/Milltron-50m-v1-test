@@ -1,0 +1,108 @@
+name: Publish Windows portable bundle
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/windows-portable.yml"
+      - "windows_portable/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  RELEASE_TAG: Milltron-50M-1.1-test
+  WINDOWS_ASSET: Milltron-50M-1.1-test-windows-x64.zip
+
+jobs:
+  windows-portable:
+    runs-on: windows-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build the Windows portable bundle
+        id: build
+        run: python windows_portable/build_windows_portable.py --out dist
+
+      - name: Smoke-test the bundled Python and chatbot
+        id: smoke
+        shell: pwsh
+        run: |
+          $zip = "dist\$env:WINDOWS_ASSET"
+          $root = "smoke\Milltron-50M-1.1-test-windows-x64"
+          Expand-Archive -LiteralPath $zip -DestinationPath "smoke" -Force
+          & "$root\python\python.exe" -c "import sys, torch, tokenizers, numpy; print(sys.version); print(torch.__version__, tokenizers.__version__, numpy.__version__)"
+          if ($LASTEXITCODE -ne 0) { throw "bundled python imports failed" }
+          $reply = & "$root\python\python.exe" -m chatlm.chat --checkpoint "$root\checkpoints\milltron-50m-v1-test.best.pt" --prompt "What's your name?" --temperature 0 --max-new-tokens 30 2>&1 | Out-String
+          Write-Host $reply
+          if ($reply -notmatch "Milltron") { throw "chatbot smoke test failed" }
+          $env:MILLTRON_NO_PAUSE = "1"
+          "/exit" | & "$root\start_milltron.bat"
+          if ($LASTEXITCODE -ne 0) { throw "start_milltron.bat failed" }
+
+      - name: Publish Windows bundle to the existing release
+        id: publish
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p release-meta
+          gh release download "$RELEASE_TAG" --pattern SHA256SUMS.txt --dir release-meta --clobber
+          grep -v 'windows-x64\.zip$' release-meta/SHA256SUMS.txt > release-meta/SHA256SUMS.new || true
+          sha256sum "dist/$WINDOWS_ASSET" | awk '{print $1}' | tr -d '\r' > /tmp/windows.sha
+          printf '%s  %s\n' "$(cat /tmp/windows.sha)" "$WINDOWS_ASSET" >> release-meta/SHA256SUMS.new
+          mv release-meta/SHA256SUMS.new release-meta/SHA256SUMS.txt
+          cat release-meta/SHA256SUMS.txt
+          gh release upload "$RELEASE_TAG" "dist/$WINDOWS_ASSET" "release-meta/SHA256SUMS.txt" --clobber
+          gh release edit "$RELEASE_TAG" --notes-file RELEASE_NOTES.md
+
+      - name: Capture final release asset list
+        id: verify
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release view "$RELEASE_TAG" --json name,tagName,url,isDraft,isPrerelease,assets > release-meta/release-assets.json
+          cat release-meta/release-assets.json
+
+      - name: Record Windows bundle status
+        if: always()
+        shell: bash
+        env:
+          JOB_STATUS: ${{ job.status }}
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+          SMOKE_OUTCOME: ${{ steps.smoke.outcome }}
+          PUBLISH_OUTCOME: ${{ steps.publish.outcome }}
+        run: |
+          set -euo pipefail
+          branch="windows-portable-status-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git checkout -B "$branch" origin/main
+          cp release-meta/release-assets.json WINDOWS_RELEASE_ASSETS.json 2>/dev/null || true
+          cat > WINDOWS_PORTABLE_STATUS.json <<EOF
+          {
+            "release": "${RELEASE_TAG}",
+            "asset": "${WINDOWS_ASSET}",
+            "job_status": "${JOB_STATUS}",
+            "build": "${BUILD_OUTCOME}",
+            "smoke": "${SMOKE_OUTCOME}",
+            "publish": "${PUBLISH_OUTCOME}",
+            "commit": "${GITHUB_SHA}",
+            "run_id": "${GITHUB_RUN_ID}",
+            "run_url": "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          }
+          EOF
+          git add WINDOWS_PORTABLE_STATUS.json
+          if [ -f WINDOWS_RELEASE_ASSETS.json ]; then git add WINDOWS_RELEASE_ASSETS.json; fi
+          git commit -m "Record Windows portable bundle status: ${JOB_STATUS}"
+          git push origin "HEAD:${branch}"
