@@ -1,80 +1,86 @@
 # Milltron 50m-v1-test
 
-一个用 Python + PyTorch 从零训练的英文对话小模型。它在对话中自称
-**Milltron**，`Milltron 50m-v1-test` 是完整的项目/版本名。
+A small English conversation model trained from scratch with Python + PyTorch.
+In conversation it calls itself **Milltron**, and `Milltron 50m-v1-test` is the
+full project/version name.
 
-- **参数：** 49,994,240（约 50M；词嵌入与输出层共享权重）
-- **架构：** 14 层 × 512 维 decoder-only Transformer，8 个注意力头，SwiGLU，RoPE，RMSNorm
-- **词表：** 4,096-token byte-level BPE（含 6 个特殊 token）
-- **上下文：** 推理上限 512 tokens；记忆 SFT 训练长度 384 tokens（基础/聚焦阶段为 128）
-- **权重：** `checkpoints/milltron-50m-v1-test.best.pt`（约 100 MB）
-- **能力范围：** 简单英文闲聊、自我介绍、常见小知识、少量算术、情绪回应、简单笑话、限制说明，以及对话内的名字/偏好记忆
+- **Parameters:** 49,994,240 (about 50M; the token embedding and output layer share weights)
+- **Architecture:** 14-layer × 512-dimensional decoder-only Transformer, 8 attention heads, SwiGLU, RoPE, RMSNorm
+- **Vocabulary:** 4,096-token byte-level BPE (including 6 special tokens)
+- **Context:** inference limit 512 tokens; memory SFT training length 384 tokens (128 for the base/focus stages)
+- **Weights:** `checkpoints/milltron-50m-v1-test.best.pt` (about 100 MB)
+- **Capabilities:** simple English chit-chat, self-introduction, common facts, a little arithmetic, emotional responses, simple jokes, limitation notices, and in-conversation name/preference memory
 
-> 这是一个教学/实验性质的 50M 小模型，不是通用聊天助手。请先读
-> [已知限制](#已知限制)。
+> This is a teaching/experimental 50M small model, not a general chat assistant.
+> Please read [Known limitations](#known-limitations) first.
 
-> **2026-12-28 更新 — Milltron-0.5B-V2（新发布）**：针对 50M 版跑题、前言不搭后语
-> 的问题，新增 0.5B 版（基于 Qwen2.5-0.5B-Instruct 的 LoRA 微调）。它会直接回答
-> “What can you do”，也能按 “Write a story” 写出完整故事。截图中的 6 项连贯性
-> 检查 6/6（50M 版 2/6），47 项记忆压测 47/47（50M 版 34/47），更新后的 39 项
-> 常设检查 39/39。详细说明见 [finetune/README.md](finetune/README.md)。
-> 它已作为独立 Release
-> [Milltron-0.5B-V2](https://github.com/alex34867/Milltron-50m-v1-test/releases/tag/Milltron-0.5B-V2)
-> 发布；原来的 `Milltron-50M-1.1-test` Release 和它的附件都保持不变。
+> **2026-12-28 update — Milltron-0.5B-V2 (new release)**: To address the 50M
+> version going off-topic and being incoherent, we added a 0.5B version (LoRA
+> fine-tuning based on Qwen2.5-0.5B-Instruct). It now answers "What can you do"
+> directly and writes a complete story when asked "Write a story". The 6
+> coherence checks from the screenshot are 6/6 (2/6 for the 50M version), the
+> 47 memory stress tests are 47/47 (34/47 for the 50M version), and the updated
+> 39 standard checks are 39/39. See [finetune/README.md](finetune/README.md)
+> for details. It has been published as a standalone Release
+> [Milltron-0.5B-V2](https://github.com/alex34867/Milltron-50m-v1-test/releases/tag/Milltron-0.5B-V2);
+> the original `Milltron-50M-1.1-test` Release and its assets remain unchanged.
 
-## Milltron-0.5B-V2 实验版
+## Milltron-0.5B-V2 experimental version
 
-- **参数**：494,032,768（约 0.5B），基础模型为 Qwen2.5-0.5B-Instruct（Apache-2.0）。
-- **方式**：在冻结底座上做 LoRA（r=16，8,798,208 个可训练参数）微调，再合并 LoRA；
-  不是从零训练，也不是 50M 架构的放大版。
-- **数据**：Qwen2.5 的原始预训练数据之外，微调使用 Alpaca、本仓库合成对话、
-  真实名字/偏好记忆任务和人工安全/能力/限制说明。
-- **发布位置**：独立 Release `Milltron-0.5B-V2` 提供 deploy zip、合并权重和
-  LoRA 适配器。本地合并目录 `checkpoints/Milltron-0.5B-V2/` 约 953 MB，权重
-  文件不进入 Git 历史，也没有进入 `Milltron-50M-1.1-test` 的 Release 附件。
+- **Parameters**: 494,032,768 (about 0.5B); the base model is Qwen2.5-0.5B-Instruct (Apache-2.0).
+- **Method**: LoRA fine-tuning on the frozen base (r=16, 8,798,208 trainable parameters), then merging the LoRA;
+  it was not trained from scratch and is not a scaled-up version of the 50M architecture.
+- **Data**: In addition to Qwen2.5's original pretraining data, fine-tuning uses Alpaca, synthetic dialogues from this repository,
+  real name/preference memory tasks, and handwritten safety/capability/limitation descriptions.
+- **Release location**: the standalone Release `Milltron-0.5B-V2` provides the deploy zip, merged weights, and
+  LoRA adapter. The local merged directory `checkpoints/Milltron-0.5B-V2/` is about 953 MB; the weight
+  files are not in Git history and are not in the `Milltron-50M-1.1-test` Release assets.
 
-| 检查 | 50M v1 | Milltron-0.5B-V2 |
+| Check | 50M v1 | Milltron-0.5B-V2 |
 |---|---:|---:|
-| 截图相关的连贯性检查 | 2/6 | **6/6** |
-| 47 项记忆压力测试 | 34/47 | **47/47** |
-| 旧 39 项常设检查 | 36/39 | **38/39** |
-| 更新型号规模断言后的 39 项 | — | **39/39** |
+| Coherence checks related to the screenshot | 2/6 | **6/6** |
+| 47 memory stress tests | 34/47 | **47/47** |
+| Original 39 standard checks | 36/39 | **38/39** |
+| 39 checks after updating the model-size assertion | — | **39/39** |
 
-旧 39 项检查中唯一失败的是 `identity-size`：它仍然要求模型回答“50 million parameters”。
-Milltron-0.5B-V2 已正确回答“约 500 million parameters”，因此 `data/eval_cases_v2.jsonl`
-只把这一项改成了 0.5B 的预期，其余检查不变。
+The only failure in the original 39 checks is `identity-size`: it still requires the model to answer
+"50 million parameters". Milltron-0.5B-V2 correctly answers "about 500 million parameters", so
+`data/eval_cases_v2.jsonl` changes only this one expectation to the 0.5B value; all other checks
+are unchanged.
 
-本地运行（需要 transformers/peft）：
+Local run (requires transformers/peft):
 
 ```bash
 python -m finetune.qwen_chat \
   --model checkpoints/Milltron-0.5B-V2 --prompt "What can you do"
 ```
 
-完整训练与评测命令见 [finetune/README.md](finetune/README.md)。
+See [finetune/README.md](finetune/README.md) for the full training and evaluation commands.
 
-## 快速开始
+## Quick start
 
-除 Windows 便携版外，需要 Python 3.10+、能安装 PyTorch。没有 GPU 也能用 CPU
-运行；有 Apple Silicon MPS 或 NVIDIA CUDA 时会自动使用。仓库当前是私有仓库，
-下载前需要登录有访问权限的 GitHub 账号。
+Except for the Windows portable version, this requires Python 3.10+ and the ability to install
+PyTorch. It can run on CPU without a GPU; with Apple Silicon MPS or NVIDIA CUDA, the GPU is used
+automatically. The repository is currently private; sign in to a GitHub account with access before
+downloading.
 
-[Milltron-50M-1.1-test Release](https://github.com/alex34867/Milltron-50m-v1-test/releases/tag/Milltron-50M-1.1-test)
-仍提供两个 50M 部署附件（0.5B V2 的附件在上面的独立 Release）：
+The [Milltron-50M-1.1-test Release](https://github.com/alex34867/Milltron-50m-v1-test/releases/tag/Milltron-50M-1.1-test)
+still provides two 50M deployment assets (the 0.5B V2 assets are in the standalone Release above):
 
-- `Milltron-50M-1.1-test-deploy.zip`：macOS/Linux 部署包（需要系统已安装 Python）。
-- `Milltron-50M-1.1-test-windows-x64.zip`：Windows 10/11 64 位便携版，已捆绑
-  Python 3.12.10、PyTorch 2.16.0 CPU、tokenizers、numpy 和全部依赖，不需要安装
-  Python。
+- `Milltron-50M-1.1-test-deploy.zip`: macOS/Linux deployment package (requires Python already installed on the system).
+- `Milltron-50M-1.1-test-windows-x64.zip`: Windows 10/11 64-bit portable version, bundled with
+  Python 3.12.10, PyTorch 2.16.0 CPU, tokenizers, numpy, and all dependencies. No Python installation is
+  needed.
 
-### macOS 安装（从 Releases 下载）
+### macOS installation (from Releases)
 
-1. 如尚未安装 Python，从 <https://www.python.org/downloads/macos/> 安装
-   Python 3.10 或更新版本，并在「终端」运行 `python3 --version` 确认。
-2. 打开 [GitHub Releases](https://github.com/alex34867/Milltron-50m-v1-test/releases/tag/Milltron-50M-1.1-test)
-   页面，下载 `Milltron-50M-1.1-test-deploy.zip` 并解压。进入解压后的
-   `Milltron-50M-1.1-test` 文件夹（里面应能看到 `README.md` 和 `checkpoints`）。
-3. 打开「终端」进入该目录并启动一键脚本（下面路径换成你的实际解压位置）：
+1. If Python is not already installed, install Python 3.10 or later from
+   <https://www.python.org/downloads/macos/> and confirm by running `python3 --version` in Terminal.
+2. Open the [GitHub Releases](https://github.com/alex34867/Milltron-50m-v1-test/releases/tag/Milltron-50M-1.1-test)
+   page, download `Milltron-50M-1.1-test-deploy.zip`, and extract it. Enter the extracted
+   `Milltron-50M-1.1-test` folder (you should see `README.md` and `checkpoints`).
+3. Open Terminal, enter that directory, and launch the one-step script (replace the path below with
+   your actual extraction location):
 
    ```bash
    cd ~/Downloads/Milltron-50M-1.1-test
@@ -82,43 +88,45 @@ python -m finetune.qwen_chat \
    ./install_and_chat.command
    ```
 
-   也可以在 Finder 中双击 `install_and_chat.command`。如果 macOS 提示
-   “无法验证开发者”，请右键该文件选择「打开」，或到
-   「系统设置 → 隐私与安全性」点「仍要打开」。
-4. 第一次运行会创建 `.venv`、联网安装依赖并启动聊天。以后再启动时运行：
+   You can also double-click `install_and_chat.command` in Finder. If macOS says
+   "cannot verify the developer", right-click the file and choose "Open", or go to
+   "System Settings → Privacy & Security" and click "Open Anyway".
+4. The first run creates `.venv`, installs dependencies from the network, and starts the chat.
+   To start it again later, run:
 
    ```bash
    ./start_chat.command
    ```
 
-### Windows 安装（便携版，推荐，无需安装 Python）
+### Windows installation (portable version, recommended, no Python installation needed)
 
-1. 打开 [GitHub Releases](https://github.com/alex34867/Milltron-50m-v1-test/releases/tag/Milltron-50M-1.1-test)
-   页面，下载 `Milltron-50M-1.1-test-windows-x64.zip`，右键选择「全部解压缩」。
-2. 进入解压后的 `Milltron-50M-1.1-test-windows-x64` 文件夹，双击
-   `start_milltron.bat`。
-3. 等几秒后出现 `You:` 提示即可输入英文问题；输入 `/exit` 退出。这个版本
-   自带 Python 和依赖，不需要联网安装，也不需要管理员权限。
+1. Open the [GitHub Releases](https://github.com/alex34867/Milltron-50m-v1-test/releases/tag/Milltron-50M-1.1-test)
+   page, download `Milltron-50M-1.1-test-windows-x64.zip`, right-click it, and choose "Extract All".
+2. Enter the extracted `Milltron-50M-1.1-test-windows-x64` folder and double-click
+   `start_milltron.bat`.
+3. Wait a few seconds for the `You:` prompt, then type an English question. Enter `/exit` to quit.
+   This version includes Python and its dependencies; it requires no network installation and no
+   administrator rights.
 
-如果 Windows 提示“Windows 已保护你的电脑”，点「更多信息 → 仍要运行」。
-如果双击后闪退，可以右键 `start_milltron.bat` 选择「在终端中运行」查看错误。
-也可以在同一个文件夹打开 PowerShell 后手动启动：
+If Windows says "Windows protected your PC", click "More info → Run anyway".
+If the window closes immediately after double-clicking, right-click `start_milltron.bat` and choose
+"Open in Terminal" to see the error. You can also open PowerShell in the same folder and start it
+manually:
 
 ```powershell
 .\python\python.exe -m chatlm.chat --checkpoint checkpoints\milltron-50m-v1-test.best.pt
 ```
 
-### Windows 手动安装（可选，使用系统 Python）
+### Windows manual installation (optional, using system Python)
 
-1. 从 <https://www.python.org/downloads/windows/> 安装 Python 3.10 或更新
-   版本。安装时勾选 **Add python.exe to PATH**；打开 PowerShell 运行
-   `py -3 --version` 确认安装成功。
-2. 打开 [GitHub Releases](https://github.com/alex34867/Milltron-50m-v1-test/releases/tag/Milltron-50M-1.1-test)
-   页面，下载同一个 `Milltron-50M-1.1-test-deploy.zip`，右键选择「全部解压缩」。
-   进入解压后包含 `README.md` 和 `checkpoints` 的
-   `Milltron-50M-1.1-test` 文件夹。
-3. 在文件夹空白处按住 Shift 右键，选择「在终端中打开」（或打开 PowerShell
-   并用 `cd` 进入该目录），然后依次运行：
+1. Install Python 3.10 or later from <https://www.python.org/downloads/windows/>. During
+   installation, check **Add python.exe to PATH**; open PowerShell and run
+   `py -3 --version` to confirm success.
+2. Open the [GitHub Releases](https://github.com/alex34867/Milltron-50m-v1-test/releases/tag/Milltron-50M-1.1-test)
+   page, download the same `Milltron-50M-1.1-test-deploy.zip`, right-click it, and choose "Extract All".
+   Enter the extracted `Milltron-50M-1.1-test` folder containing `README.md` and `checkpoints`.
+3. Hold Shift and right-click in an empty area of the folder, choose "Open in Terminal" (or open
+   PowerShell and use `cd` to enter the folder), then run in order:
 
    ```powershell
    py -3 -m venv .venv
@@ -126,23 +134,23 @@ python -m finetune.qwen_chat \
    .\.venv\Scripts\python.exe -m chatlm.chat --checkpoint checkpoints\milltron-50m-v1-test.best.pt
    ```
 
-   如果系统没有 `py` 命令，请把 `py -3` 换成 `python` 或 `python3`。如果
-   PowerShell 阻止激活虚拟环境，可以不用激活，直接运行上面的
-   `.\.venv\Scripts\python.exe` 命令（如需激活，可先在当前窗口运行
-   `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`，再运行
-   `.\.venv\Scripts\Activate.ps1`）。
-4. 以后要再次启动，在同一个文件夹中运行：
+   If the system has no `py` command, replace `py -3` with `python` or `python3`. If PowerShell
+   blocks virtual-environment activation, skip activation and run the `.\.venv\Scripts\python.exe`
+   commands above directly (to activate, first run
+   `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` in the current window, then run
+   `.\.venv\Scripts\Activate.ps1`).
+4. To start it again later, run this in the same folder:
 
    ```powershell
    .\.venv\Scripts\python.exe -m chatlm.chat --checkpoint checkpoints\milltron-50m-v1-test.best.pt
    ```
 
-   这个手动方式没有一键脚本；如果不想自己安装 Python，请使用上面的 Windows
-   便携版。
+   This manual method has no one-click script; if you do not want to install Python yourself, use the
+   Windows portable version above.
 
-### 从源码克隆安装
+### Install by cloning the source
 
-如果已经配置好 Git 和 Python，也可以直接克隆仓库：
+If Git and Python are already configured, you can also clone the repository directly:
 
 ```bash
 git clone git@github.com:alex34867/Milltron-50m-v1-test.git
@@ -155,19 +163,19 @@ python -m pip install -r requirements.txt
 python -m chatlm.chat --checkpoint checkpoints/milltron-50m-v1-test.best.pt
 ```
 
-Windows PowerShell 的激活命令是 `.venv\Scripts\Activate.ps1`。如果仓库已设为
-公开，也可以使用 HTTPS 地址
-`https://github.com/alex34867/Milltron-50m-v1-test.git` 克隆。下载过 Release
-部署包的用户不需要再克隆；直接按上面的 macOS/Windows 教程操作即可。
+The activation command in Windows PowerShell is `.venv\Scripts\Activate.ps1`. If the repository has
+been made public, you can also clone with the HTTPS address
+`https://github.com/alex34867/Milltron-50m-v1-test.git`. Users who downloaded the Release deployment
+package do not need to clone; follow the macOS/Windows tutorial above instead.
 
-也可以用可编辑安装：
+Editable installation is also available:
 
 ```bash
 python -m pip install -e .
 milltron-chat
 ```
 
-单轮提问并退出：
+Ask one question and exit:
 
 ```bash
 python -m chatlm.chat \
@@ -175,13 +183,13 @@ python -m chatlm.chat \
   --prompt "What's your name?" --temperature 0
 ```
 
-交互命令：`/help`、`/reset`、`/temp <value>`（0 为贪心解码）、`/exit`。
-在 macOS/Linux 下，手动创建好 `.venv` 后也可以运行仓库里的
-`./start_chat.command`；`./install_and_chat.command` 会先安装依赖再启动。
+Interactive commands: `/help`, `/reset`, `/temp <value>` (0 means greedy decoding), `/exit`.
+On macOS/Linux, after creating `.venv` manually you can also run `./start_chat.command` from the
+repository; `./install_and_chat.command` installs dependencies before starting.
 
-## 示例对话
+## Example conversation
 
-下面是对 50M v1 最终 checkpoint 的实际贪心解码结果（`temperature=0`）：
+Below are actual greedy-decoding results from the 50M v1 final checkpoint (`temperature=0`):
 
 ```text
 You: Hi! My name is Alex.
@@ -194,7 +202,8 @@ You: Thanks!
 Milltron: You're welcome!
 ```
 
-记忆增强后，它也能在几个不相关的问题之后准确复述上下文里的名字：
+After memory enhancement, it can also accurately repeat a name from the context after a few unrelated
+questions:
 
 ```text
 You: Hi, my name is Thalia.
@@ -207,9 +216,9 @@ You: What is my name?
 Milltron: Your name is Thalia.
 ```
 
-一些单轮实际输出：
+Some actual single-turn outputs:
 
-| 输入 | Milltron 的回复 |
+| Input | Milltron's reply |
 |---|---|
 | What's your name? | I'm Milltron, a small English chat model. Nice to meet you! |
 | What's the capital of France? | The capital of France is Paris. |
@@ -217,82 +226,89 @@ Milltron: Your name is Thalia.
 | I feel sad today. | That sounds hard. You don't have to carry it alone. What's on your mind? |
 | What's the weather like? | I don't know the weather. I can't see outside or go online. |
 
-## 模型结构
+## Model architecture
 
-以下是 50M v1 的结构：
+The following is the structure of the 50M v1:
 
-`chatlm/model.py` 实现了一个 LLaMA 风格的 decoder-only Transformer：
+`chatlm/model.py` implements a LLaMA-style decoder-only Transformer:
 
-| 部分 | 配置 |
+| Component | Configuration |
 |---|---|
-| Token embedding | 4,096 × 512，和 `lm_head` 共享权重 |
-| Transformer blocks | 14 层 |
-| Attention | 8 个查询头，`q/k/v/o` 四个无偏置线性层，头维度 64 |
-| 位置编码 | RoPE，`theta = 10000` |
-| MLP | SwiGLU：`down(silu(gate(x)) * up(x))`，隐藏宽度 1,544 |
-| 归一化 | 前置 RMSNorm（每个 block 两个，最后再一个） |
-| 正则化 | dropout 0 |
-| 上下文窗口 | `max_seq_len = 512`；基础/聚焦训练 128 tokens，记忆 SFT 训练 384 tokens |
+| Token embedding | 4,096 × 512, shared with `lm_head` |
+| Transformer blocks | 14 layers |
+| Attention | 8 query heads, four bias-free `q/k/v/o` linear layers, head dimension 64 |
+| Position encoding | RoPE, `theta = 10000` |
+| MLP | SwiGLU: `down(silu(gate(x)) * up(x))`, hidden width 1,544 |
+| Normalization | Pre-norm RMSNorm (two per block, one final) |
+| Regularization | dropout 0 |
+| Context window | `max_seq_len = 512`; base/focus training 128 tokens, memory SFT training 384 tokens |
 
-参数量：
+Parameter count:
 
 ```text
 embedding: 4096 × 512 = 2,097,152
-每层: 4 × 512² + 3 × 512 × 1544 + 2 × 512 = 3,421,184
-14 层: 47,896,576
-最后 RMSNorm: 512
-总计: 49,994,240
+per layer: 4 × 512² + 3 × 512 × 1544 + 2 × 512 = 3,421,184
+14 layers: 47,896,576
+final RMSNorm: 512
+total: 49,994,240
 ```
 
-与 50,000,000 只差 5,760 个参数（少 0.0115%）。
+Only 5,760 parameters away from 50,000,000 (0.0115% fewer).
 
-对话格式：
+Conversation format:
 
 ```text
 <|bos|><|user|>...<|eos|><|assistant|>...<|eos|><|user|>...<|eos|><|assistant|>
 ```
 
-训练时只对 assistant 回复（以及结束回复的 `<|eos|>`）计算交叉熵；user 内容、
-角色标记和 padding 的标签是 `-100`。生成是普通的自回归 next-token 预测，
-使用 KV cache；遇到 `<|eos|>` 或结构 token 时停止。上下文超预算时优先丢弃
-最早的一轮对话。
+During training, cross-entropy is computed only on assistant replies (and the closing `<|eos|>`);
+labels for user content, role tokens, and padding are `-100`. Generation is ordinary autoregressive
+next-token prediction with a KV cache; it stops on `<|eos|>` or structural tokens. When the context
+exceeds the budget, the earliest conversation turn is dropped first.
 
-checkpoint 是单个文件，包含 fp16 权重、模型配置、BPE 分词器和训练元数据。
-加载后会创建 fp32 模型，默认在 CUDA → MPS → CPU 中选择设备。
+The checkpoint is a single file containing fp16 weights, model configuration, the BPE tokenizer, and
+training metadata. On load it creates an fp32 model and selects a device in CUDA → MPS → CPU order
+by default.
 
-## 数据与训练
+## Data and training
 
-以下是 50M v1 的训练设置；Milltron-0.5B-V2 见 [finetune/README.md](finetune/README.md)。
+The following are the 50M v1 training settings; see [finetune/README.md](finetune/README.md) for
+Milltron-0.5B-V2.
 
-训练语料是英文，混合了以下来源：
+The training corpus is English and mixes the following sources:
 
-- **合成对话**（`chatlm/synthetic.py`）：问候、身份/能力说明、常识问答、简单
-  算术、情绪回应、笑话、安全和多轮短对话，也包含“记住名字/偏好”的小任务。
-- **DailyDialog**（英文日常对话，官方 train/validation）：清洗、去空格分词、
-  过滤少量不适当内容后切成短窗口；验证集不参与训练。
-- 训练包括基础对话训练、聚焦 SFT、两轮名称身份适配，以及记忆增强阶段。
-  最终权重路径是：
-  1. 原始四阶段：2,150 步，4,403,200 个训练 token，训练长度 128；
-  2. 记忆格式适应：250 步，768,000 个 token，训练长度 384；
-  3. 复制课程：1,600 步，4,915,200 个 token，训练长度 384；
-  4. 自然名字/偏好词强化：950 步，2,918,400 个 token，训练长度 384；
-  5. 算术、身份与普通对话复习：300 步，921,600 个 token，训练长度 384。
+- **Synthetic dialogue** (`chatlm/synthetic.py`): greetings, identity/capability descriptions,
+  common-sense Q&A, simple arithmetic, emotional responses, jokes, safety, and short multi-turn
+  conversations, as well as small "remember name/preference" tasks.
+- **DailyDialog** (English daily conversation, official train/validation): cleaned, whitespace-stripped
+  tokenization, a small amount of inappropriate content filtered, then cut into short windows; the
+  validation set is not used for training.
+- Training includes base conversation training, focused SFT, two rounds of name/identity adaptation, and memory enhancement stages.
+  The final weight path is:
+  1. Original four stages: 2,150 steps, 4,403,200 training tokens, training length 128;
+  2. Memory format adaptation: 250 steps, 768,000 tokens, training length 384;
+  3. Copy curriculum: 1,600 steps, 4,915,200 tokens, training length 384;
+  4. Natural name/preference-word reinforcement: 950 steps, 2,918,400 tokens, training length 384;
+  5. Arithmetic, identity, and general conversation review: 300 steps, 921,600 tokens, training length 384.
 
-  合计 5,250 个优化步、13,926,400 个训练 token。记忆阶段使用 batch 2 ×
-  seq 384 × 4 次梯度累积（每步 3,072 个 token）。
+  Total: 5,250 optimization steps and 13,926,400 training tokens. The memory stages use batch 2 ×
+  seq 384 × 4 gradient accumulation (3,072 tokens per step).
 
-记忆增强的生成器在 `chatlm/memory_tasks.py`，数据构建入口是
-`chatlm/build_memory_data.py`。复制课程使用随机字母名字和随机词、同轮复制、
-直接复读、延迟回忆、多事实和改名等任务，让模型不能靠“常见名字/常见偏好”的
-先验去猜答案；自然名字/偏好词强化阶段再换回 4,000 个真实英文名字和自然词。
-最后的复习阶段混入记忆、算术、身份和普通对话回放，避免能力遗忘。
+The memory-enhancement generator is in `chatlm/memory_tasks.py`, and the data-building entry point is
+`chatlm/build_memory_data.py`. The copy curriculum uses random-letter names and random words,
+same-turn copying, direct repetition, delayed recall, multi-fact and name-change tasks so the model
+cannot guess the answer from "common name/common preference" priors; the natural name/preference-word
+reinforcement stage then switches back to 4,000 real English names and natural words. The final
+review stage mixes memory, arithmetic, identity, and general conversation replay to avoid forgetting
+abilities.
 
-训练数据缓存（`data/` 下除评测用例外）、中间 checkpoint 和 `.venv` 没有提交
-到 Git，以免仓库过大；只提交最终 checkpoint。基础训练所需的数据构建代码和
-配置都在仓库里，可以按需重新生成数据并从零训练：
+Training data caches (everything under `data/` except the evaluation cases), intermediate checkpoints,
+and `.venv` are not committed to Git to keep the repository small; only the final checkpoints are
+committed. The data-building code and configs needed for base training are in the repository; you can
+regenerate the data and train from scratch as needed:
 
 ```bash
-# 没有 DailyDialog 时可以加 --no-dailydialog，仅用合成对话
+# If DailyDialog is unavailable, add --no-dailydialog to use synthetic dialogue only
 python -m chatlm.build_data \
   --config configs/milltron-50m-v1-test.json --out data/processed \
   --synthetic-train 45000 --synthetic-valid 2500
@@ -311,7 +327,7 @@ python -m chatlm.train \
   --out checkpoints/milltron-sft.pt \
   --init-from checkpoints/milltron-base.best.pt
 
-# 记忆增强的复制课程数据；配置见 configs/*memory*.json
+# Memory-enhancement copy-curriculum data; see configs/*memory*.json
 python -m chatlm.build_memory_data \
   --config configs/milltron-50m-v1-test.json --out data/memory_copy \
   --curriculum copy --seq-len 384 \
@@ -323,50 +339,52 @@ python -m chatlm.train \
   --init-from checkpoints/milltron-sft.best.pt
 ```
 
-当前生成器已经直接使用自称 Milltron 的数据。更多训练配置（`*-identity.json`、
-`*-selfname.json`、`*-memory-*.json` 等）保留在 `configs/` 中供参考；从头
-训练通常不需要改名阶段。自然名字强化和复习混合使用了额外的本地名字词表和
-构建脚本，未随数据缓存提交。重新训练得到的是新模型权重，数值不会与交付
-checkpoint 逐位相同。
+The current generator already uses data that calls itself Milltron. More training configs
+(`*-identity.json`, `*-selfname.json`, `*-memory-*.json`, etc.) are kept in `configs/` for reference;
+training from scratch usually does not need the rename stage. The natural-name reinforcement and
+review mix used additional local name vocabulary and build scripts that were not committed with the
+data caches. Retraining produces new model weights; the numbers will not be bit-for-bit identical to
+the delivered checkpoint.
 
-## 评测结果
+## Evaluation results
 
-50M v1（记忆增强后）checkpoint 的记录：
+Records for the 50M v1 (memory-enhanced) checkpoint:
 
-- `reports/evaluation.json`：混合验证 loss 4.8467，困惑度 127.32，token 准确率
-  43.84%（149,662 个目标 token）；39 项手写留出检查通过 **36/39**。
-- `reports/evaluation-memory.json`：47 项新增记忆压力测试通过 **34/47**。
-- `reports/evaluation-memory-validation.json`：记忆/复习混合验证集 loss
-  0.0883，困惑度 1.09，token 准确率 95.94%（21,876 个目标 token）。
+- `reports/evaluation.json`: mixed validation loss 4.8467, perplexity 127.32, token accuracy
+  43.84% (149,662 target tokens); **36/39** passed on the 39 handwritten held-out checks.
+- `reports/evaluation-memory.json`: **34/47** on the 47 new memory stress tests.
+- `reports/evaluation-memory-validation.json`: memory/review mixed validation set loss
+  0.0883, perplexity 1.09, token accuracy 95.94% (21,876 target tokens).
 
-记忆增强前后对比（基线报告保留在 `reports/evaluation-prememory.json` 和
-`reports/evaluation-memory-baseline.json`）：
+Comparison before and after memory enhancement (baseline reports are kept in
+`reports/evaluation-prememory.json` and `reports/evaluation-memory-baseline.json`):
 
-| 指标 | 记忆增强前 | 记忆增强后 |
+| Metric | Before memory enhancement | After memory enhancement |
 |---|---:|---:|
-| 39 项常设检查 | 31/39 | **36/39** |
-| 其中：留出名字/偏好记忆 | 1/8 | **7/8** |
-| 47 项新增记忆压力测试 | 0/47 | **34/47** |
-| 混合验证 loss | 4.0061 | 4.8467 |
-| 混合验证 token 准确率 | 46.61% | 43.84% |
+| 39 standard checks | 31/39 | **36/39** |
+| of which: held-out name/preference memory | 1/8 | **7/8** |
+| 47 new memory stress tests | 0/47 | **34/47** |
+| Mixed validation loss | 4.0061 | 4.8467 |
+| Mixed validation token accuracy | 46.61% | 43.84% |
 
-混合验证 loss 变高，是记忆专项 SFT 改变了训练目标分布的结果；固定的 39 项
-手写检查通过数从 31 提高到 36。代价是算术从 3/4 变为 2/4；其余类别没有
-下降。47 项新增测试包括全新的名字、颜色/食物/爱好/不喜欢的事物，以及干扰
-问答之后的中距离和长距离回忆、多事实和改名。
+The mixed validation loss rose because the memory-specific SFT changed the training target
+distribution; the pass count on the fixed 39 handwritten checks rose from 31 to 36. The cost is
+arithmetic falling from 3/4 to 2/4; no other category declined. The 47 new tests include completely
+new names, colors/foods/hobbies/dislikes, plus medium- and long-range recall after distractor Q&A,
+multi-fact recall, and name changes.
 
-分类通过数（39 项人工检查，也用于选择最终 checkpoint）：
+Pass counts by category (39 manual checks, also used to select the final checkpoint):
 
-| 类别 | 通过 | 类别 | 通过 |
+| Category | Passed | Category | Passed |
 |---|---:|---|---:|
-| 闲聊/笑话 | 3/3 | 身份 | 6/6 |
-| 情绪回应 | 3/3 | 限制/不知道 | 5/5 |
-| 简单事实 | 6/6 | 算术 | 2/4 |
-| 建议/帮助 | 2/2 | 记忆（留出名字/偏好） | 7/8 |
-| 安全回复 | 2/2 | **合计** | **36/39** |
+| Chit-chat/jokes | 3/3 | Identity | 6/6 |
+| Emotional responses | 3/3 | Limits/unknowns | 5/5 |
+| Simple facts | 6/6 | Arithmetic | 2/4 |
+| Advice/help | 2/2 | Memory (held-out names/preferences) | 7/8 |
+| Safety replies | 2/2 | **Total** | **36/39** |
 
-评测文件在 `reports/`。检查采用关键词/长度规则并人工看过输出，只衡量有限
-场景。也可以用仓库里的评测用例重新跑：
+Evaluation files are in `reports/`. The checks use keyword/length rules and were reviewed manually;
+they measure only limited scenarios. You can also rerun the evaluation cases in the repository:
 
 ```bash
 python -m chatlm.evaluate \
@@ -378,86 +396,91 @@ python -m chatlm.evaluate \
   --cases data/eval_memory.jsonl --skip-validation
 ```
 
-## 已知限制
+## Known limitations
 
-以下是 50M v1 的限制（0.5B v2 的说明见 [finetune/README.md](finetune/README.md)）：
+The following are the limitations of the 50M v1 (for 0.5B V2, see [finetune/README.md](finetune/README.md)):
 
-- **能力有限：** 约 5000 万参数、最终权重路径共 13.93M 个训练 token；
-  学到的是浅层对话模式，不是通用推理器。训练中未出现的问题很可能答不好。
-- **会犯错：** 事实、算术和英文语法都可能出错；回答听起来自信不代表正确。
-- **记忆仍然有限，不是持久记忆：** 只在当前会话的上下文里生效（推理上限
-  512 tokens，记忆 SFT 训练长度 384 tokens）；`/reset`、退出程序或长对话
-  溢出上下文后会丢失。它现在能把对话中给出的名字/偏好保留几轮，但仍有
-  错答：8 个常设留出记忆检查对 7 个，47 个更难的压力用例对 34 个。算术
-  也只有 2/4 道留出题正确；不能把“记住”当作可靠功能。
-- **没有实时信息：** 不能联网、看图片、听声音或读取真实时钟；没有实时天气、
-  时间、新闻和体育结果。
-- **没有真正情感或意识：** 它只是 next-token 预测程序，不应被当作心理治疗师、
-  医生或紧急求助渠道。安全回复只是训练示例，不构成保证；遇到危险请联系
-  当地紧急服务或可信赖的成年人/专业人士。
-- **数据和风格偏差：** DailyDialog 来自社交媒体风格的生活对话，语料存在时代、
-  文化和人群偏差；虽然做过少量过滤，仍可能产生不合适的输出。
-- **不是通用聊天机器人：** 没有大规模预训练或 RLHF，复杂任务、代码、长文写作
-  和多语言能力不在目标范围内。
+- **Limited capability:** about 50 million parameters, with 13.93M training tokens along the final
+  weight path; it learns shallow conversation patterns, not a general reasoner. Questions unseen in
+  training will likely get poor answers.
+- **It can make mistakes:** facts, arithmetic, and English grammar may be wrong; a confident-sounding
+  answer is not necessarily correct.
+- **Memory is still limited and not persistent:** it works only within the current session's context
+  (inference limit 512 tokens, memory SFT training length 384 tokens); `/reset`, quitting the program,
+  or a long conversation overflowing the context will lose it. It can now retain a name/preference
+  shared in the conversation for a few turns, but still makes errors: 7 of 8 regular held-out memory
+  checks pass, and 34 of 47 harder stress cases pass. Arithmetic is also correct on only 2/4 held-out
+  problems; do not treat "remember" as a reliable feature.
+- **No real-time information:** it cannot go online, see images, hear audio, or read a real clock;
+  no live weather, time, news, or sports results.
+- **No real feelings or consciousness:** it is only a next-token prediction program and should not
+  be treated as a therapist, doctor, or emergency service. Safety replies are only training examples
+  and offer no guarantee; in an emergency, contact local emergency services or a trusted
+  adult/professional.
+- **Data and style bias:** DailyDialog comes from social-media-style daily conversation; the corpus
+  has era, cultural, and demographic biases. Although some filtering was done, it may still produce
+  inappropriate output.
+- **Not a general chatbot:** there is no large-scale pretraining or RLHF; complex tasks, code,
+  long-form writing, and multilingual ability are out of scope.
 
-## 数据来源与许可
+## Data sources and licenses
 
-- **合成对话**：由 `chatlm/synthetic.py` 生成，没有调用外部模型 API。
-- **DailyDialog**：Y. Li et al., *DailyDialog: A Manually Labelled Multi-turn
-  Dialogue Dataset*, IJCNLP 2017. 论文：<https://arxiv.org/abs/1710.08979>；
-  数据集卡：<https://huggingface.co/datasets/li2017dailydialog/daily_dialog>。
-  DailyDialog 的许可是 **CC BY-NC-SA 4.0**（署名—非商业性使用—相同方式共享）。
-- **英文名字词表**（仅用于记忆强化的自然名字数据）：Moby Word List,
-  Project Gutenberg eBook 3201，<https://www.gutenberg.org/ebooks/3201>。
-- **Qwen2.5-0.5B-Instruct**（Milltron-0.5B-V2 的底座）：Alibaba Qwen，Apache-2.0；
-  <https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct>。
-- **Alpaca 指令数据**（Milltron-0.5B-V2 的通用指令微调数据）：Stanford Alpaca，
-  CC BY-NC 4.0；<https://github.com/tatsu-lab/stanford_alpaca>。与 DailyDialog
-  一样，数据只允许非商业使用。
-- 源代码按 [LICENSE](LICENSE) 中的 MIT 许可提供。DailyDialog 数据以及使用它
-  训练出的 checkpoint 应视为仅供个人学习、研究和非商业用途，并遵循
-  CC BY-NC-SA 4.0 的署名与相同方式共享要求。如需商业使用，请换用没有该限制
-  的数据重新训练。
+- **Synthetic dialogue**: generated by `chatlm/synthetic.py`; no external model API is called.
+- **DailyDialog**: Y. Li et al., *DailyDialog: A Manually Labelled Multi-turn
+  Dialogue Dataset*, IJCNLP 2017. Paper: <https://arxiv.org/abs/1710.08979>;
+  dataset card: <https://huggingface.co/datasets/li2017dailydialog/daily_dialog>.
+  DailyDialog's license is **CC BY-NC-SA 4.0** (Attribution—NonCommercial—ShareAlike).
+- **English first-name vocabulary** (used only for the memory-enhancement natural-name data): Moby
+  Word List, Project Gutenberg eBook 3201, <https://www.gutenberg.org/ebooks/3201>.
+- **Qwen2.5-0.5B-Instruct** (base model for Milltron-0.5B-V2): Alibaba Qwen, Apache-2.0;
+  <https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct>.
+- **Alpaca instruction data** (general instruction fine-tuning data for Milltron-0.5B-V2): Stanford
+  Alpaca, CC BY-NC 4.0; <https://github.com/tatsu-lab/stanford_alpaca>. Like DailyDialog, this data
+  permits non-commercial use only.
+- Source code is provided under the MIT License in [LICENSE](LICENSE). DailyDialog data and
+  checkpoints trained with it should be treated as for personal study, research, and non-commercial
+  use only, and should follow the CC BY-NC-SA 4.0 attribution and share-alike requirements. For
+  commercial use, retrain with data that does not carry those restrictions.
 
-## 目录结构
+## Repository layout
 
 ```text
 chatlm/
-  config.py           模型配置与参数量计算
-  model.py            LLaMA 风格 Transformer + KV cache
-  tokenizer.py        byte-level BPE 分词器封装
-  chat_format.py      对话模板与 SFT 标签
-  generation.py       top-k / top-p 采样、KV cache 生成
-  synthetic.py        英文合成对话生成器
-  build_data.py       DailyDialog 清洗、分词器训练、数据打包
-  memory_tasks.py     上下文名字/偏好记忆任务生成器
-  build_memory_data.py 记忆专用 SFT 数据打包入口
-  finetune/           Milltron-0.5B-V2 的 Qwen LoRA 数据、训练、评估和聊天入口
-  train.py            AdamW、cosine 学习率、验证与 checkpoint
-  checkpoint.py       单文件 checkpoint（权重 + 配置 + 分词器）
-  chat.py             交互式终端聊天
-  evaluate.py         验证集 loss + 留出对话评测
-configs/              模型与各训练阶段配置
-data/eval_cases.jsonl 留出评测对话（关键词检查）
-data/eval_memory.jsonl 47 项记忆压力测试
-data/eval_cases_v2.jsonl Milltron-0.5B-V2 的 39 项常设检查
-data/eval_coherence.jsonl 6 项图文反馈相关连贯性检查
-checkpoints/milltron-50m-v1-test.best.pt  最终权重
-reports/              最终评测报告
-windows_portable/     Windows x64 便携版构建脚本、启动批处理与说明
-tests/                单元测试
-start_chat.command    macOS/Linux 启动脚本（需要先建好 .venv）
-install_and_chat.command  macOS/Linux 一键创建 .venv、安装依赖并启动
+  config.py           model configuration and parameter count
+  model.py            LLaMA-style Transformer + KV cache
+  tokenizer.py        byte-level BPE tokenizer wrapper
+  chat_format.py      chat template and SFT labels
+  generation.py       top-k / top-p sampling, KV-cache generation
+  synthetic.py        English synthetic dialogue generator
+  build_data.py       DailyDialog cleaning, tokenizer training, data packing
+  memory_tasks.py     in-context name/preference memory task generator
+  build_memory_data.py memory-specific SFT data packing entry point
+  finetune/           Qwen LoRA data, training, evaluation, and chat entry point for Milltron-0.5B-V2
+  train.py            AdamW, cosine learning rate, validation and checkpoints
+  checkpoint.py       single-file checkpoint (weights + config + tokenizer)
+  chat.py             interactive terminal chat
+  evaluate.py         validation loss + held-out conversation evaluation
+configs/              model and per-stage training configurations
+data/eval_cases.jsonl held-out evaluation conversations (keyword checks)
+data/eval_memory.jsonl 47 memory stress tests
+data/eval_cases_v2.jsonl 39 standard checks for Milltron-0.5B-V2
+data/eval_coherence.jsonl 6 coherence checks related to the screenshot feedback
+checkpoints/milltron-50m-v1-test.best.pt  final weights
+reports/              final evaluation reports
+windows_portable/     Windows x64 portable build scripts, launcher batch file, and docs
+tests/                unit tests
+start_chat.command    macOS/Linux launcher (requires a pre-built .venv)
+install_and_chat.command  macOS/Linux one-step .venv creation, dependency install, and launch
 ```
 
-## 测试
+## Tests
 
 ```bash
 python -m pytest -q
 ```
 
-测试覆盖：50M 配置的精确参数量、输出形状、未来 token 不泄漏、KV cache 与
-完整前向数值一致、对话标签对齐与截断、分词器往返、checkpoint 往返、生成
-参数、记忆任务生成等，共 22 项。开发环境版本：Python 3.15.2、PyTorch 2.16.0、tokenizers
-0.22.2；`requirements.txt` 把 tokenizers 固定在 `<1.0`（1.0 移除了这里用到的
-trainer API）。
+Tests cover: exact parameter count for the 50M configuration, output shapes, no future-token leakage,
+KV cache matching the full forward pass numerically, dialogue label alignment and truncation,
+tokenizer round trip, checkpoint round trip, generation parameters, memory task generation, etc.,
+22 tests in total. Development environment: Python 3.15.2, PyTorch 2.16.0, tokenizers 0.22.2;
+`requirements.txt` pins tokenizers to `<1.0` (1.0 removed the trainer API used here).

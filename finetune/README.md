@@ -1,64 +1,66 @@
 # Milltron-0.5B-V2
 
-2026-12-28：50M v1 在用户反馈“前言不搭后语”后，增加了这个 **0.5B** 候选。
-它基于 `Qwen2.5-0.5B-Instruct`（Apache-2.0）做 LoRA 微调，**不是从零训练**；
-50M v1 和 `Milltron-50M-1.1-test` Release 都保持不变。
+2026-12-28: After user feedback that the 50M v1 was "incoherent", we added this **0.5B** candidate.
+It is LoRA fine-tuned from `Qwen2.5-0.5B-Instruct` (Apache-2.0), and **was not trained from scratch**;
+the 50M v1 and the `Milltron-50M-1.1-test` Release remain unchanged.
 
-已作为独立 GitHub Release
-[Milltron-0.5B-V2](https://github.com/alex34867/Milltron-50m-v1-test/releases/tag/Milltron-0.5B-V2)
-发布，包含 deploy zip、合并权重、LoRA 适配器和 SHA256 校验和。
+It has been published as a standalone GitHub Release
+[Milltron-0.5B-V2](https://github.com/alex34867/Milltron-50m-v1-test/releases/tag/Milltron-0.5B-V2),
+which includes the deploy zip, merged weights, LoRA adapter, and SHA256 checksums.
 
-## 结果
+## Results
 
-- 6 项连贯性检查（包含反馈里的 `What can you do`、`Write a story`）：**6/6**
-  （50M v1 为 2/6）。
-- 47 项记忆压测：**47/47**（50M v1 为 34/47）。
-- 原 39 项常设检查：**38/39**；唯一失败是旧 `identity-size` 仍断言 50M 参数。
-  Milltron-0.5B-V2 正确回答约 5 亿参数，所以 `data/eval_cases_v2.jsonl` 仅把这一项改成
-  500M 预期，其余检查完全不变，得 **39/39**。
-- 合并后模型参数量：494,032,768；LoRA 可训练参数 8,798,208。
+- 6 coherence checks (including `What can you do` and `Write a story` from the feedback): **6/6**
+  (2/6 for 50M v1).
+- 47 memory stress tests: **47/47** (34/47 for 50M v1).
+- The original 39 standard checks: **38/39**; the only failure is that the old `identity-size` check still asserts 50M parameters.
+  Milltron-0.5B-V2 correctly answers about 500 million parameters, so `data/eval_cases_v2.jsonl` changes only this one item to the
+  500M expectation, leaving all other checks completely unchanged and giving **39/39**.
+- Merged model parameter count: 494,032,768; LoRA trainable parameters: 8,798,208.
 
-报告在：
+Reports:
 
-- `reports/evaluation-qwen-v2.json`：新版 39 项，39/39。
-- `reports/evaluation-qwen-v2-old-cases.json`：旧 39 项，38/39。
-- `reports/evaluation-qwen-v2-memory.json`：47 项记忆，47/47。
-- `reports/evaluation-qwen-v2-coherence.json`：6 项连贯性，6/6。
-- `reports/evaluation-coherence-50m-baseline.json`：旧 50M 在相同 6 项上的
-  基线，2/6。
+- `reports/evaluation-qwen-v2.json`: new 39 checks, 39/39.
+- `reports/evaluation-qwen-v2-old-cases.json`: old 39 checks, 38/39.
+- `reports/evaluation-qwen-v2-memory.json`: 47 memory checks, 47/47.
+- `reports/evaluation-qwen-v2-coherence.json`: 6 coherence checks, 6/6.
+- `reports/evaluation-coherence-50m-baseline.json`: the old 50M baseline on the same 6 checks,
+  2/6.
 
-## 训练概要
+## Training summary
 
-1. 从 Qwen2.5-0.5B-Instruct 的本地快照加载底座，冻结底座，添加 LoRA
-   （r=16、alpha=32、dropout=0.05，目标为 attention 和 MLP 的七个投影层）。
-2. 用 `finetune/qwen_data.py` 生成混合指令数据：Alpaca 通用指令、故事、合成对话、
-   自动记忆任务，以及人工能力/身份/安全/限制说明。
-3. 第一轮 300 步（`checkpoints/qwen_lora_v2/checkpoint-0300`），随后用记忆和
-   人工说明权重更高的 balanced 集训练 300 步（`qwen_lora_v3`），最后用更多
-   自伤求助、无聊、时间、能力说明的 correction 集训练 300 步（`qwen_lora_v4`）。
-   0.5B 在 8 GB M1 上训练时用 `batch=4`、长度上限 256、梯度检查点，需分阶段
-   保存，避免 MPS 连续训练后的内存压力。
-4. 取 `checkpoints/qwen_lora_v4/checkpoint-0300`（对外提供的持久副本在
-   `finetune/adapters/Milltron-0.5B-V2/`），合并 LoRA 保存成
-   `checkpoints/Milltron-0.5B-V2/`（约 953 MB，未提交 Git）；2026-12-28 的
-   独立 Release 也发布了合并权重和 deploy zip。
+1. Load the base model from a local snapshot of Qwen2.5-0.5B-Instruct, freeze the base, and add LoRA
+   (r=16, alpha=32, dropout=0.05; targets are the seven attention and MLP projection layers).
+2. Use `finetune/qwen_data.py` to generate mixed instruction data: general Alpaca instructions, stories,
+   synthetic dialogue, automatic memory tasks, and handwritten capability/identity/safety/limitation
+   descriptions.
+3. A first 300-step round (`checkpoints/qwen_lora_v2/checkpoint-0300`), then 300 steps on a balanced set
+   with higher weight for memory and handwritten examples (`qwen_lora_v3`), and finally 300 steps on a
+   correction set with more examples for self-harm requests, boredom, time, and code-capability
+   descriptions (`qwen_lora_v4`). On an 8 GB M1, the 0.5B model was trained with `batch=4`, a 256-token
+   length cap, and gradient checkpointing; checkpoints were saved in stages to avoid memory pressure
+   after continuous MPS training.
+4. Take `checkpoints/qwen_lora_v4/checkpoint-0300` (the persistent copy provided externally is in
+   `finetune/adapters/Milltron-0.5B-V2/`), merge the LoRA, and save as
+   `checkpoints/Milltron-0.5B-V2/` (about 953 MB, not committed to Git); the 2026-12-28
+   standalone Release also publishes the merged weights and deploy zip.
 
-## 运行
+## Running
 
-安装依赖：
+Install dependencies:
 
 ```bash
 python -m pip install -r finetune/requirements.txt
 ```
 
-加载合并后的模型并启动：
+Load the merged model and start:
 
 ```bash
 python -m finetune.qwen_chat \
   --model checkpoints/Milltron-0.5B-V2
 ```
 
-单轮：
+One-shot:
 
 ```bash
 python -m finetune.qwen_chat \
@@ -66,15 +68,15 @@ python -m finetune.qwen_chat \
   --prompt "Write a story" --max-new-tokens 256
 ```
 
-也可以用原始底座 + LoRA 适配器，不必合并：
+You can also use the original base model + LoRA adapter without merging:
 
 ```bash
 python -m finetune.qwen_chat \
-  --base <Qwen2.5-0.5B-Instruct 快照目录> \
+  --base <Qwen2.5-0.5B-Instruct snapshot directory> \
   --adapter finetune/adapters/Milltron-0.5B-V2
 ```
 
-复测：
+Re-evaluate:
 
 ```bash
 python -m finetune.evaluate_qwen \
@@ -83,14 +85,16 @@ python -m finetune.evaluate_qwen \
   --report reports/evaluation-qwen-v2.json
 ```
 
-推理时使用 `finetune/qwen_data.py` 的 `INFERENCE_SYSTEM_PROMPT`（比训练时提示词
-多了更具体的安全、能力和限制说明）。训练数据仍留在 `data/qwen_sft/`（未提交）。
+Inference uses `INFERENCE_SYSTEM_PROMPT` from `finetune/qwen_data.py` (it has more specific safety,
+capability, and limitation instructions than the training prompt). The training data remains in
+`data/qwen_sft/` (not committed).
 
-## 数据与许可
+## Data and licenses
 
-- 底座：**Qwen2.5-0.5B-Instruct**，Apache-2.0，<https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct>。
-- 通用指令数据：**Stanford Alpaca**，CC BY-NC 4.0，<https://github.com/tatsu-lab/stanford_alpaca>。
-- 另用本仓库的合成对话、自动记忆任务和人工编写的安全/身份/能力/限制说明。
+- Base model: **Qwen2.5-0.5B-Instruct**, Apache-2.0, <https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct>.
+- General instruction data: **Stanford Alpaca**, CC BY-NC 4.0, <https://github.com/tatsu-lab/stanford_alpaca>.
+- Also used: synthetic dialogue from this repository, automatic memory tasks, and handwritten safety/identity/capability/limitation descriptions.
 
-因此这个候选和 50M 版一样只能用于个人学习、研究和非商业用途。它仍是约 0.5B
-的小模型，会犯事实错误，不能替代医生、心理治疗师或紧急服务。
+Therefore this candidate, like the 50M version, is for personal study, research, and non-commercial
+use only. It is still a small model of about 0.5B; it can make factual mistakes and cannot replace a
+doctor, psychotherapist, or emergency service.

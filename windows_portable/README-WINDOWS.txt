@@ -1,30 +1,30 @@
-Milltron-50M-1.1-test — Windows x64 便携版
+Milltron-50M-1.1-test — Windows x64 portable version
 ==========================================
 
-这个压缩包已经捆绑：
-  - Python 3.12.10（64 位 embeddable 运行时）
+This archive already bundles:
+  - Python 3.12.10 (64-bit embeddable runtime)
   - PyTorch 2.16.0 CPU
-  - tokenizers、numpy 及其依赖
-  - Milltron 最终权重和源码
+  - tokenizers, numpy, and their dependencies
+  - The final Milltron weights and source code
 
-无需安装 Python，也无需联网下载依赖。要求 Windows 10/11 64 位。
+No Python installation or network download of dependencies is required. Requires 64-bit Windows 10/11.
 
-使用方法
---------
-1. 把 zip 全部解压到一个文件夹（不要只把 .bat 拖出来）。
-2. 双击本文件夹里的 start_milltron.bat。
-3. 等几秒，看到 "You:" 提示后输入英文问题并按回车。
-   输入 /exit 可以退出。
+How to use
+----------
+1. Extract the whole zip into a folder (do not drag out just the .bat file).
+2. Double-click start_milltron.bat in this folder.
+3. Wait a few seconds, then enter an English question after the "You:" prompt and press Enter.
+   Enter /exit to quit.
 
-示例：
+Example:
   You: What's your name?
   Milltron: I'm Milltron, a small English chat model. Nice to meet you!
 
-如果 Windows SmartScreen 提示“Windows 已保护你的电脑”，点“更多信息”→“仍要运行”。
-如果双击后闪退，可右键 start_milltron.bat，选择“在终端中运行”查看错误信息。
+If Windows SmartScreen says "Windows protected your PC", click "More info" → "Run anyway".
+If the window closes immediately after double-clicking, right-click start_milltron.bat and choose "Open in Terminal" to see the error message.
 
-也可以在 PowerShell 中手动启动（在解压目录执行）：
+You can also start it manually in PowerShell (run this from the extracted directory):
   .\python\python.exe -m chatlm.chat --checkpoint checkpoints\milltron-50m-v1-test.best.pt
 
-说明：此便携版使用 CPU 版 PyTorch；模型需要约 100 MB 权重，解压后占用约 1 GB。
-更多信息见同目录的 README.md。
+Note: This portable version uses CPU PyTorch; the model needs about 100 MB of weights and about 1 GB after extraction.
+More information is in README.md in the same directory.
