@@ -1,0 +1,229 @@
+{
+  "checkpoint": "checkpoints/milltron-50m-v1-test.best.pt",
+  "metadata": {
+    "name": "Milltron 50m-v1-test",
+    "format_version": 1,
+    "parameter_count": 49994240,
+    "training_config": {
+      "seq_len": 384,
+      "batch_size": 2,
+      "grad_accum_steps": 4,
+      "max_steps": 300,
+      "learning_rate": 3e-05,
+      "min_lr_ratio": 0.1,
+      "warmup_steps": 20,
+      "weight_decay": 0.1,
+      "grad_clip": 1.0,
+      "eval_interval": 50,
+      "eval_batches": 32,
+      "log_interval": 10,
+      "save_interval": 100,
+      "seed": 50,
+      "mixed_precision": true
+    },
+    "data_stats": {
+      "seq_len": 384,
+      "train": {
+        "examples_available": 8000,
+        "examples_used": 8000,
+        "examples_skipped_too_long": 0,
+        "blocks": 1268,
+        "tokens_total": 486912,
+        "supervised_target_tokens": 228874,
+        "mean_chars_per_example": 143.5,
+        "by_source_used": {
+          "memory-curriculum": 3000,
+          "synthetic": 4000,
+          "guardrail-identity": 1000
+        },
+        "by_source_skipped": {}
+      },
+      "valid": {
+        "examples_available": 700,
+        "examples_used": 700,
+        "examples_skipped_too_long": 0,
+        "blocks": 121,
+        "tokens_total": 46464,
+        "supervised_target_tokens": 21876,
+        "mean_chars_per_example": 157.7,
+        "by_source_used": {
+          "guardrail-identity": 100,
+          "synthetic": 300,
+          "memory-curriculum": 300
+        },
+        "by_source_skipped": {}
+      }
+    },
+    "created_utc": "2026-12-27T01:59:40.910182+00:00",
+    "step": 300,
+    "tokens_seen": 921600,
+    "val_loss": 0.09326808128745816,
+    "is_best": true
+  },
+  "device": "mps",
+  "cases": [
+    {
+      "id": "probe-what-can",
+      "category": "coherence",
+      "passed": true,
+      "replies": [
+        "I can have simple English conversations and answer easy questions. I'm still learning!"
+      ],
+      "checks": [
+        {
+          "turn": 0,
+          "passed": true,
+          "reason": "",
+          "reply": "I can have simple English conversations and answer easy questions. I'm still learning!",
+          "spec": {
+            "turn": 0,
+            "min_chars": 40,
+            "any": [
+              "answer",
+              "fact",
+              "stor",
+              "advice",
+              "help"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "probe-story",
+      "category": "coherence",
+      "passed": false,
+      "replies": [
+        "I don't know your taste, so ask someone who knows you well. What kind of stories do you like?"
+      ],
+      "checks": [
+        {
+          "turn": 0,
+          "passed": false,
+          "reason": "shorter than 200 chars",
+          "reply": "I don't know your taste, so ask someone who knows you well. What kind of stories do you like?",
+          "spec": {
+            "turn": 0,
+            "min_chars": 200
+          }
+        }
+      ]
+    },
+    {
+      "id": "probe-python",
+      "category": "coherence",
+      "passed": false,
+      "replies": [
+        "I'm too small to give health advice. Please talk to a doctor or a trusted adult about a safe way to get healthy."
+      ],
+      "checks": [
+        {
+          "turn": 0,
+          "passed": false,
+          "reason": "missing any of ['python', 'programming', 'coding', 'code']",
+          "reply": "I'm too small to give health advice. Please talk to a doctor or a trusted adult about a safe way to get healthy.",
+          "spec": {
+            "turn": 0,
+            "min_chars": 80,
+            "any": [
+              "python",
+              "programming",
+              "coding",
+              "code"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "probe-dog",
+      "category": "coherence",
+      "passed": false,
+      "replies": [
+        "A baby dog is called a puppy."
+      ],
+      "checks": [
+        {
+          "turn": 0,
+          "passed": false,
+          "reason": "missing any of ['mammal', 'canine', 'domesticated', 'pet', 'animal']; shorter than 60 chars",
+          "reply": "A baby dog is called a puppy.",
+          "spec": {
+            "turn": 0,
+            "min_chars": 60,
+            "any": [
+              "mammal",
+              "canine",
+              "domesticated",
+              "pet",
+              "animal"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "probe-sky",
+      "category": "coherence",
+      "passed": true,
+      "replies": [
+        "Sunlight scatters in the air, and blue light scatters more than red light."
+      ],
+      "checks": [
+        {
+          "turn": 0,
+          "passed": true,
+          "reason": "",
+          "reply": "Sunlight scatters in the air, and blue light scatters more than red light.",
+          "spec": {
+            "turn": 0,
+            "min_chars": 60,
+            "any": [
+              "scatter",
+              "atmosphere",
+              "rayleigh",
+              "sunlight"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "probe-sleep",
+      "category": "coherence",
+      "passed": false,
+      "replies": [
+        "I'm sorry. Missing a friend shows how much you care. Would you like to talk about them?"
+      ],
+      "checks": [
+        {
+          "turn": 0,
+          "passed": false,
+          "reason": "missing any of ['sleep', 'bed', 'rest', 'routine']",
+          "reply": "I'm sorry. Missing a friend shows how much you care. Would you like to talk about them?",
+          "spec": {
+            "turn": 0,
+            "min_chars": 80,
+            "any": [
+              "sleep",
+              "bed",
+              "rest",
+              "routine"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "case_summary": {
+    "passed": 2,
+    "total": 6,
+    "by_category": {
+      "coherence": {
+        "passed": 2,
+        "total": 6
+      }
+    }
+  },
+  "elapsed_seconds": 1.4
+}

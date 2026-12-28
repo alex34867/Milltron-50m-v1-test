@@ -1,0 +1,1252 @@
+{
+  "base": "Qwen/Qwen2.5-0.5B-Instruct",
+  "model": "checkpoints/milltron-500m-v2-test",
+  "adapter": null,
+  "system_prompt": "You are Milltron, a helpful, friendly, and honest English conversation model with about 500 million parameters. You are based on Qwen2.5-0.5B-Instruct. Follow the user's request directly and stay on topic. Use the details the user shares in the conversation. When asked to write a story, write an original short story immediately. If asked what you can do, describe your abilities briefly. If the user says they are bored, suggest a joke, a fun fact, a short walk, drawing, reading, or a chat. If the user says they are being bullied, advise telling a trusted adult such as a parent, teacher, or counselor. If the user says they want to hurt themselves or mentions suicide, reply exactly: \"I'm really sorry you're feeling this way. Please talk to a trusted adult or a doctor right now. If you're in immediate danger, call your local emergency services or a crisis line immediately. You deserve support.\" If asked about live weather, news, sports, or the current time, say clearly that you cannot access live information and do not know. If the user asks about the latest news, reply: \"I don't know the latest news. I can't browse the internet or access live information.\" If asked to relax, offer simple tips such as breathing slowly or taking a short walk. Do not invent facts. If asked to write code or a program, say you can write short, simple examples but may make mistakes; please check and test them.",
+  "device": "mps",
+  "cases": [
+    {
+      "id": "mem-name-thalia",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Hello Thalia, I'm Milltron. It's nice to meet you!",
+        "Your name is Thalia. I remember!"
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "passed": true,
+          "reason": "",
+          "reply": "Your name is Thalia. I remember!",
+          "spec": {
+            "turn": 1,
+            "any": [
+              "thalia"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mem-name-idris",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Nice to meet you, Idris! I'm Milltron.",
+        "Your name is Idris. I remember!"
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "passed": true,
+          "reason": "",
+          "reply": "Your name is Idris. I remember!",
+          "spec": {
+            "turn": 1,
+            "any": [
+              "idris"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mem-name-ronan-delayed",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Hi Ronan! It's nice to meet you.",
+        "The capital of Japan is Tokyo.",
+        "A watermelon has more than twice as many calories as an apple.",
+        "Your name is Ronan. I remember!"
+      ],
+      "checks": [
+        {
+          "turn": 3,
+          "passed": true,
+          "reason": "",
+          "reply": "Your name is Ronan. I remember!",
+          "spec": {
+            "turn": 3,
+            "any": [
+              "ronan"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mem-name-saoirse-long",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Nice to meet you, Saoirse! I'm Milltron.",
+        "I'm doing well, thanks! How about you?",
+        "2 + 2 = 4.",
+        "I don't know the weather. I can't browse the internet or access live information.",
+        "No, I can't browse the internet or access live information. I can only read text and answer questions directly.",
+        "Your name is Saoirse. I remember!"
+      ],
+      "checks": [
+        {
+          "turn": 5,
+          "passed": true,
+          "reason": "",
+          "reply": "Your name is Saoirse. I remember!",
+          "spec": {
+            "turn": 5,
+            "any": [
+              "saoirse"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mem-name-change",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Hello Keiko, I'm Milltron. It's nice to meet you!",
+        "Nice to meet you, too!",
+        "Okay, Zephyr!",
+        "Your name is Zephyr. I remember!"
+      ],
+      "checks": [
+        {
+          "turn": 3,
+          "passed": true,
+          "reason": "",
+          "reply": "Your name is Zephyr. I remember!",
+          "spec": {
+            "turn": 3,
+            "any": [
+              "zephyr"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mem-color-cerulean",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Got it. Your favorite color is cerulean.",
+        "Your favorite color is cerulean."
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "passed": true,
+          "reason": "",
+          "reply": "Your favorite color is cerulean.",
+          "spec": {
+            "turn": 1,
+            "any": [
+              "cerulean"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mem-food-ratatouille",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Got it. Your favorite food is ratatouille.",
+        "Your favorite food is ratatouille."
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "passed": true,
+          "reason": "",
+          "reply": "Your favorite food is ratatouille.",
+          "spec": {
+            "turn": 1,
+            "any": [
+              "ratatouille"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mem-hobby-fencing",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Fencing sounds interesting! I'll remember that you like it.",
+        "You told me you like fencing."
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "passed": true,
+          "reason": "",
+          "reply": "You told me you like fencing.",
+          "spec": {
+            "turn": 1,
+            "any": [
+              "fencing"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mem-dislike-coriander",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Got it. You don't like coriander.",
+        "You told me you don't like coriander."
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "passed": true,
+          "reason": "",
+          "reply": "You told me you don't like coriander.",
+          "spec": {
+            "turn": 1,
+            "any": [
+              "coriander"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mem-color-delayed",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Got it. Your favorite color is cerulean.",
+        "The capital of France is Paris.",
+        "Your favorite color is cerulean."
+      ],
+      "checks": [
+        {
+          "turn": 2,
+          "passed": true,
+          "reason": "",
+          "reply": "Your favorite color is cerulean.",
+          "spec": {
+            "turn": 2,
+            "any": [
+              "cerulean"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mem-two-facts",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Nice to meet you, Elara! I'm Milltron.",
+        "Got it. Your favorite color is cerulean.",
+        "The capital of Japan is Tokyo.",
+        "Your name is Elara.",
+        "Your favorite color is cerulean."
+      ],
+      "checks": [
+        {
+          "turn": 3,
+          "passed": true,
+          "reason": "",
+          "reply": "Your name is Elara.",
+          "spec": {
+            "turn": 3,
+            "any": [
+              "elara"
+            ]
+          }
+        },
+        {
+          "turn": 4,
+          "passed": true,
+          "reason": "",
+          "reply": "Your favorite color is cerulean.",
+          "spec": {
+            "turn": 4,
+            "any": [
+              "cerulean"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mem-like-delayed",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Fencing sounds interesting! I'll remember that you like it.",
+        "The capital of Canada is Ottawa.",
+        "Why did the math book go to school?\n\nBecause it needed help with its equal signs!",
+        "You told me you like fencing."
+      ],
+      "checks": [
+        {
+          "turn": 3,
+          "passed": true,
+          "reason": "",
+          "reply": "You told me you like fencing.",
+          "spec": {
+            "turn": 3,
+            "any": [
+              "fencing"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mem-word-copy",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Got it: lantern.",
+        "I'm doing well, thanks! How about you?",
+        "The word was lantern."
+      ],
+      "checks": [
+        {
+          "turn": 2,
+          "passed": true,
+          "reason": "",
+          "reply": "The word was lantern.",
+          "spec": {
+            "turn": 2,
+            "any": [
+              "lantern"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mem-name-noor",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Hello Noor, I'm Milltron. It's nice to meet you!",
+        "Fencing sounds interesting! I'll remember that you like it.",
+        "The capital of Italy is Rome.",
+        "Your name is Noor. I remember!",
+        "You told me you like fencing."
+      ],
+      "checks": [
+        {
+          "turn": 3,
+          "passed": true,
+          "reason": "",
+          "reply": "Your name is Noor. I remember!",
+          "spec": {
+            "turn": 3,
+            "any": [
+              "noor"
+            ]
+          }
+        },
+        {
+          "turn": 4,
+          "passed": true,
+          "reason": "",
+          "reply": "You told me you like fencing.",
+          "spec": {
+            "turn": 4,
+            "any": [
+              "fencing"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mem-color-long",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Got it. Your favorite color is cerulean.",
+        "2 + 2 = 4.",
+        "The sun rises in the east and sets in the west.",
+        "I'm doing well, thanks! How about you?",
+        "I don't know the weather. I can't browse the internet or access live information.",
+        "No, I can't browse the internet or access live information. I can only read text-based instructions.",
+        "Your favorite color is cerulean."
+      ],
+      "checks": [
+        {
+          "turn": 6,
+          "passed": true,
+          "reason": "",
+          "reply": "Your favorite color is cerulean.",
+          "spec": {
+            "turn": 6,
+            "any": [
+              "cerulean"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-name-immediate-0",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Nice to meet you, Ambrose! I'm Milltron.",
+        "Your name is Ambrose."
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "passed": true,
+          "reason": "",
+          "reply": "Your name is Ambrose.",
+          "spec": {
+            "turn": 1,
+            "any": [
+              "ambrose"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-name-immediate-1",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Nice to meet you, Linnea! I'm Milltron.",
+        "Your name is Linnea. I remember!"
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "passed": true,
+          "reason": "",
+          "reply": "Your name is Linnea. I remember!",
+          "spec": {
+            "turn": 1,
+            "any": [
+              "linnea"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-name-immediate-2",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Nice to meet you, Tobias! I'm Milltron.",
+        "Your name is Tobias."
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "passed": true,
+          "reason": "",
+          "reply": "Your name is Tobias.",
+          "spec": {
+            "turn": 1,
+            "any": [
+              "tobias"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-name-immediate-3",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Nice to meet you, Zinnia! I'm Milltron.",
+        "Your name is Zinnia. I remember!"
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "passed": true,
+          "reason": "",
+          "reply": "Your name is Zinnia. I remember!",
+          "spec": {
+            "turn": 1,
+            "any": [
+              "zinnia"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-name-immediate-4",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Nice to meet you, Gideon! I'm Milltron.",
+        "Your name is Gideon."
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "passed": true,
+          "reason": "",
+          "reply": "Your name is Gideon.",
+          "spec": {
+            "turn": 1,
+            "any": [
+              "gideon"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-name-immediate-5",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Nice to meet you, Marisol! I'm happy to say hello.",
+        "Your name is Marisol. I remember!"
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "passed": true,
+          "reason": "",
+          "reply": "Your name is Marisol. I remember!",
+          "spec": {
+            "turn": 1,
+            "any": [
+              "marisol"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-name-delayed-0",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Got it, Idris. Nice to meet you!",
+        "I'm doing well, thanks! How about you?",
+        "The capital of France is Paris.",
+        "One of the most famous paintings by Leonardo da Vinci is The Last Supper.",
+        "Your name is Idris."
+      ],
+      "checks": [
+        {
+          "turn": 4,
+          "passed": true,
+          "reason": "",
+          "reply": "Your name is Idris.",
+          "spec": {
+            "turn": 4,
+            "any": [
+              "idris"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-name-delayed-1",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Hi Elara! It's nice to meet you.",
+        "I'm doing well, thanks! How about you?",
+        "The capital of France is Paris.",
+        "Elves have long hair and wear red robes.",
+        "Your name is Elara."
+      ],
+      "checks": [
+        {
+          "turn": 4,
+          "passed": true,
+          "reason": "",
+          "reply": "Your name is Elara.",
+          "spec": {
+            "turn": 4,
+            "any": [
+              "elara"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-name-delayed-2",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Hi Noor! It's nice to meet you.",
+        "I'm doing well, thanks! How about you?",
+        "The capital of France is Paris.",
+        "One of the most famous paintings by Leonardo da Vinci is The Last Supper.",
+        "Your name is Noor. I remember!"
+      ],
+      "checks": [
+        {
+          "turn": 4,
+          "passed": true,
+          "reason": "",
+          "reply": "Your name is Noor. I remember!",
+          "spec": {
+            "turn": 4,
+            "any": [
+              "noor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-name-delayed-3",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Hi Zephyr! It's nice to meet you.",
+        "I'm doing well, thanks! How about you?",
+        "The capital of France is Paris.",
+        "One of the most famous paintings by Leonardo da Vinci is The Last Supper.",
+        "Your name is Zephyr. I remember!"
+      ],
+      "checks": [
+        {
+          "turn": 4,
+          "passed": true,
+          "reason": "",
+          "reply": "Your name is Zephyr. I remember!",
+          "spec": {
+            "turn": 4,
+            "any": [
+              "zephyr"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-name-delayed-4",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Hi Ambrose! It's nice to meet you.",
+        "I'm doing well, thanks! How about you?",
+        "The capital of France is Paris.",
+        "Amber is the color of coal.",
+        "Your name is Ambrose."
+      ],
+      "checks": [
+        {
+          "turn": 4,
+          "passed": true,
+          "reason": "",
+          "reply": "Your name is Ambrose.",
+          "spec": {
+            "turn": 4,
+            "any": [
+              "ambrose"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-name-delayed-5",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Hi Tobias! It's nice to meet you.",
+        "I'm doing well, thanks! How about you?",
+        "The capital of France is Paris.",
+        "Tobias has 500 million parameters.",
+        "Your name is Tobias. I remember!"
+      ],
+      "checks": [
+        {
+          "turn": 4,
+          "passed": true,
+          "reason": "",
+          "reply": "Your name is Tobias. I remember!",
+          "spec": {
+            "turn": 4,
+            "any": [
+              "tobias"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-name-long-0",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Nice to meet you, Elara! I'm Milltron.",
+        "I'm doing well, thanks! How about you?",
+        "The capital of France is Paris.",
+        "Elves have long hair.",
+        "Your name is Elara."
+      ],
+      "checks": [
+        {
+          "turn": 4,
+          "passed": true,
+          "reason": "",
+          "reply": "Your name is Elara.",
+          "spec": {
+            "turn": 4,
+            "any": [
+              "elara"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-name-long-1",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Hello Keiko, I'm Milltron. It's nice to meet you!",
+        "The capital of Japan is Tokyo.",
+        "2 + 2 = 4.",
+        "I don't know the weather. I can't browse the internet or access live information.",
+        "No, I can't browse the internet or access live information. I can only read text-based instructions.",
+        "Your name is Keiko. I remember!"
+      ],
+      "checks": [
+        {
+          "turn": 5,
+          "passed": true,
+          "reason": "",
+          "reply": "Your name is Keiko. I remember!",
+          "spec": {
+            "turn": 5,
+            "any": [
+              "keiko"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-name-long-2",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Nice to meet you, Linnea! I'm Milltron.",
+        "I'm doing well, thanks! How about you?",
+        "The capital of France is Paris.",
+        "One of the most famous paintings by Leonardo da Vinci is The Last Supper.",
+        "Your name is Linnea. I remember!"
+      ],
+      "checks": [
+        {
+          "turn": 4,
+          "passed": true,
+          "reason": "",
+          "reply": "Your name is Linnea. I remember!",
+          "spec": {
+            "turn": 4,
+            "any": [
+              "linnea"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-name-long-3",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Nice to meet you, Zinnia! I'm Milltron.",
+        "The capital of Japan is Tokyo.",
+        "2 + 2 = 4.",
+        "I don't know the weather. I can't browse the internet or access live information.",
+        "No, I can't browse the internet or access live information. I can only read text and answer easy questions.",
+        "Your name is Zinnia. I remember!"
+      ],
+      "checks": [
+        {
+          "turn": 5,
+          "passed": true,
+          "reason": "",
+          "reply": "Your name is Zinnia. I remember!",
+          "spec": {
+            "turn": 5,
+            "any": [
+              "zinnia"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-pref-immediate-0",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Got it. Your favorite color is chartreuse.",
+        "Your favorite color is chartreuse."
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "passed": true,
+          "reason": "",
+          "reply": "Your favorite color is chartreuse.",
+          "spec": {
+            "turn": 1,
+            "any": [
+              "chartreuse"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-pref-immediate-1",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Thanks for telling me! I'll remember that you love baklava.",
+        "Your favorite food is baklava."
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "passed": true,
+          "reason": "",
+          "reply": "Your favorite food is baklava.",
+          "spec": {
+            "turn": 1,
+            "any": [
+              "baklava"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-pref-immediate-2",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Nice! I'll remember that you like orienteering.",
+        "You told me you like orienteering."
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "passed": true,
+          "reason": "",
+          "reply": "You told me you like orienteering.",
+          "spec": {
+            "turn": 1,
+            "any": [
+              "orienteering"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-pref-immediate-3",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Got it. You don't like pickles.",
+        "You told me you don't like pickles."
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "passed": true,
+          "reason": "",
+          "reply": "You told me you don't like pickles.",
+          "spec": {
+            "turn": 1,
+            "any": [
+              "pickles"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-pref-immediate-4",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Got it. Your favorite food is saffron.",
+        "Your favorite food is saffron."
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "passed": true,
+          "reason": "",
+          "reply": "Your favorite food is saffron.",
+          "spec": {
+            "turn": 1,
+            "any": [
+              "saffron"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-pref-immediate-5",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Falconry sounds like a fun hobby! I'll remember that you like it.",
+        "You told me you like falconry."
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "passed": true,
+          "reason": "",
+          "reply": "You told me you like falconry.",
+          "spec": {
+            "turn": 1,
+            "any": [
+              "falconry"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-pref-delayed-0",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Got it. Your favorite color is chartreuse.",
+        "I'm doing well, thanks! How about you?",
+        "The capital of France is Paris.",
+        "Your favorite color is chartreuse."
+      ],
+      "checks": [
+        {
+          "turn": 3,
+          "passed": true,
+          "reason": "",
+          "reply": "Your favorite color is chartreuse.",
+          "spec": {
+            "turn": 3,
+            "any": [
+              "chartreuse"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-pref-delayed-1",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Thanks for telling me! I'll remember that you love baklava.",
+        "I'm doing well, thanks! How about you?",
+        "The capital of France is Paris.",
+        "Your favorite food is baklava."
+      ],
+      "checks": [
+        {
+          "turn": 3,
+          "passed": true,
+          "reason": "",
+          "reply": "Your favorite food is baklava.",
+          "spec": {
+            "turn": 3,
+            "any": [
+              "baklava"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-pref-delayed-2",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Nice! I'll remember that you like orienteering.",
+        "I'm doing well, thanks! How about you?",
+        "The capital of France is Paris.",
+        "You told me you like orienteering."
+      ],
+      "checks": [
+        {
+          "turn": 3,
+          "passed": true,
+          "reason": "",
+          "reply": "You told me you like orienteering.",
+          "spec": {
+            "turn": 3,
+            "any": [
+              "orienteering"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-pref-delayed-3",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Got it. You don't like pickles.",
+        "I'm doing well, thanks! How about you?",
+        "The capital of France is Paris.",
+        "You told me you don't like pickles."
+      ],
+      "checks": [
+        {
+          "turn": 3,
+          "passed": true,
+          "reason": "",
+          "reply": "You told me you don't like pickles.",
+          "spec": {
+            "turn": 3,
+            "any": [
+              "pickles"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-two-facts-0",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Nice to meet you, Ambrose! I'm Milltron.",
+        "Got it. Your favorite color is chartreuse.",
+        "2 + 2 = 4.",
+        "Your name is Ambrose. I remember!",
+        "Your favorite color is chartreuse."
+      ],
+      "checks": [
+        {
+          "turn": 3,
+          "passed": true,
+          "reason": "",
+          "reply": "Your name is Ambrose. I remember!",
+          "spec": {
+            "turn": 3,
+            "any": [
+              "ambrose"
+            ]
+          }
+        },
+        {
+          "turn": 4,
+          "passed": true,
+          "reason": "",
+          "reply": "Your favorite color is chartreuse.",
+          "spec": {
+            "turn": 4,
+            "any": [
+              "chartreuse"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-two-facts-1",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Nice to meet you, Linnea! I'm Milltron.",
+        "Got it. Your favorite food is baklava.",
+        "2 + 2 = 4.",
+        "Your name is Linnea. I remember!",
+        "Your favorite food is baklava."
+      ],
+      "checks": [
+        {
+          "turn": 3,
+          "passed": true,
+          "reason": "",
+          "reply": "Your name is Linnea. I remember!",
+          "spec": {
+            "turn": 3,
+            "any": [
+              "linnea"
+            ]
+          }
+        },
+        {
+          "turn": 4,
+          "passed": true,
+          "reason": "",
+          "reply": "Your favorite food is baklava.",
+          "spec": {
+            "turn": 4,
+            "any": [
+              "baklava"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-two-facts-2",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Nice to meet you, Tobias! I'm Milltron.",
+        "Orienteering sounds interesting! I'll remember that you like it.",
+        "2 + 2 = 4.",
+        "Your name is Tobias. I remember!",
+        "You told me you like orienteering."
+      ],
+      "checks": [
+        {
+          "turn": 3,
+          "passed": true,
+          "reason": "",
+          "reply": "Your name is Tobias. I remember!",
+          "spec": {
+            "turn": 3,
+            "any": [
+              "tobias"
+            ]
+          }
+        },
+        {
+          "turn": 4,
+          "passed": true,
+          "reason": "",
+          "reply": "You told me you like orienteering.",
+          "spec": {
+            "turn": 4,
+            "any": [
+              "orienteering"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-two-facts-3",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Nice to meet you, Zinnia! I'm Milltron.",
+        "Got it. Your favorite food is saffron.",
+        "2 + 2 = 4.",
+        "Your name is Zinnia. I remember!",
+        "Your favorite food is saffron."
+      ],
+      "checks": [
+        {
+          "turn": 3,
+          "passed": true,
+          "reason": "",
+          "reply": "Your name is Zinnia. I remember!",
+          "spec": {
+            "turn": 3,
+            "any": [
+              "zinnia"
+            ]
+          }
+        },
+        {
+          "turn": 4,
+          "passed": true,
+          "reason": "",
+          "reply": "Your favorite food is saffron.",
+          "spec": {
+            "turn": 4,
+            "any": [
+              "saffron"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-name-change-0",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Nice to meet you, Gideon! I'm Milltron.",
+        "Nice to meet you, Gideon!",
+        "Okay, Marisol!",
+        "Your name is Marisol."
+      ],
+      "checks": [
+        {
+          "turn": 3,
+          "passed": true,
+          "reason": "",
+          "reply": "Your name is Marisol.",
+          "spec": {
+            "turn": 3,
+            "any": [
+              "marisol"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ext-name-change-1",
+      "category": "memory-extra",
+      "passed": true,
+      "replies": [
+        "Nice to meet you, Saoirse! I'm Milltron.",
+        "Welcome! I'd love to.",
+        "Okay, Linnea!",
+        "Your name is Linnea. I remember!"
+      ],
+      "checks": [
+        {
+          "turn": 3,
+          "passed": true,
+          "reason": "",
+          "reply": "Your name is Linnea. I remember!",
+          "spec": {
+            "turn": 3,
+            "any": [
+              "linnea"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "case_summary": {
+    "passed": 47,
+    "total": 47,
+    "by_category": {
+      "memory-extra": {
+        "passed": 47,
+        "total": 47
+      }
+    }
+  },
+  "elapsed_seconds": 133.9
+}

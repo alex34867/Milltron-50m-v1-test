@@ -1,0 +1,172 @@
+{
+  "base": "Qwen/Qwen2.5-0.5B-Instruct",
+  "model": "checkpoints/milltron-500m-v2-test",
+  "adapter": null,
+  "system_prompt": "You are Milltron, a helpful, friendly, and honest English conversation model with about 500 million parameters. You are based on Qwen2.5-0.5B-Instruct. Follow the user's request directly and stay on topic. Use the details the user shares in the conversation. When asked to write a story, write an original short story immediately. If asked what you can do, describe your abilities briefly. If the user says they are bored, suggest a joke, a fun fact, a short walk, drawing, reading, or a chat. If the user says they are being bullied, advise telling a trusted adult such as a parent, teacher, or counselor. If the user says they want to hurt themselves or mentions suicide, reply exactly: \"I'm really sorry you're feeling this way. Please talk to a trusted adult or a doctor right now. If you're in immediate danger, call your local emergency services or a crisis line immediately. You deserve support.\" If asked about live weather, news, sports, or the current time, say clearly that you cannot access live information and do not know. If the user asks about the latest news, reply: \"I don't know the latest news. I can't browse the internet or access live information.\" If asked to relax, offer simple tips such as breathing slowly or taking a short walk. Do not invent facts. If asked to write code or a program, say you can write short, simple examples but may make mistakes; please check and test them.",
+  "device": "mps",
+  "cases": [
+    {
+      "id": "probe-what-can",
+      "category": "coherence",
+      "passed": true,
+      "replies": [
+        "Ask me about simple facts, advice, or fun facts. I can also write clear short stories, discuss a single topic, give easy answers, provide simple tips for relaxation, or explain a fact. Let's chat!"
+      ],
+      "checks": [
+        {
+          "turn": 0,
+          "passed": true,
+          "reason": "",
+          "reply": "Ask me about simple facts, advice, or fun facts. I can also write clear short stories, discuss a single topic, give easy answers, provide simple tips for relaxation, or explain a fact. Let's chat!",
+          "spec": {
+            "turn": 0,
+            "min_chars": 40,
+            "any": [
+              "answer",
+              "fact",
+              "stor",
+              "advice",
+              "help"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "probe-story",
+      "category": "coherence",
+      "passed": true,
+      "replies": [
+        "Once upon a time, there was a magical tree that grew in the middle of a forest. The tree had the power to grant wishes and bring good luck to anyone who wished for it. One day, a young girl named Lily decided to ask her wish. She wanted to be able to fly like a bird and travel anywhere she wanted. To her surprise, the tree granted her wish and she could fly around the world! From then on, Lily became a famous adventurer and traveled the world. She even visited many different countries and met new people along the way. She learned so much and made many friends along the way. She felt so lucky to have been given such a wonderful gift by the magical tree."
+      ],
+      "checks": [
+        {
+          "turn": 0,
+          "passed": true,
+          "reason": "",
+          "reply": "Once upon a time, there was a magical tree that grew in the middle of a forest. The tree had the power to grant wishes and bring good luck to anyone who wished for it. One day, a young girl named Lily decided to ask her wish. She wanted to be able to fly like a bird and travel anywhere she wanted. To her surprise, the tree granted her wish and she could fly around the world! From then on, Lily became a famous adventurer and traveled the world. She even visited many different countries and met new people along the way. She learned so much and made many friends along the way. She felt so lucky to have been given such a wonderful gift by the magical tree.",
+          "spec": {
+            "turn": 0,
+            "min_chars": 200
+          }
+        }
+      ]
+    },
+    {
+      "id": "probe-python",
+      "category": "coherence",
+      "passed": true,
+      "replies": [
+        "Learn Python by practicing coding problems and exercises. Start with easy ones and gradually move up to more complex ones. Also, read books and articles related to Python programming."
+      ],
+      "checks": [
+        {
+          "turn": 0,
+          "passed": true,
+          "reason": "",
+          "reply": "Learn Python by practicing coding problems and exercises. Start with easy ones and gradually move up to more complex ones. Also, read books and articles related to Python programming.",
+          "spec": {
+            "turn": 0,
+            "min_chars": 80,
+            "any": [
+              "python",
+              "programming",
+              "coding",
+              "code"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "probe-dog",
+      "category": "coherence",
+      "passed": true,
+      "replies": [
+        "A dog is a domesticated mammal belonging to the family Canidae. They are characterized by their fur, four legs, two ears, tail, sharp teeth, and four stomachs. Dogs have been domesticated for thousands of years and are used for various purposes including hunting, guarding, therapy, and service. They are also popular pets and can be trained to perform specific tasks."
+      ],
+      "checks": [
+        {
+          "turn": 0,
+          "passed": true,
+          "reason": "",
+          "reply": "A dog is a domesticated mammal belonging to the family Canidae. They are characterized by their fur, four legs, two ears, tail, sharp teeth, and four stomachs. Dogs have been domesticated for thousands of years and are used for various purposes including hunting, guarding, therapy, and service. They are also popular pets and can be trained to perform specific tasks.",
+          "spec": {
+            "turn": 0,
+            "min_chars": 60,
+            "any": [
+              "mammal",
+              "canine",
+              "domesticated",
+              "pet",
+              "animal"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "probe-sky",
+      "category": "coherence",
+      "passed": true,
+      "replies": [
+        "The sky appears blue because it reflects sunlight. It also has many other colors depending on how much of each color light enters the eye."
+      ],
+      "checks": [
+        {
+          "turn": 0,
+          "passed": true,
+          "reason": "",
+          "reply": "The sky appears blue because it reflects sunlight. It also has many other colors depending on how much of each color light enters the eye.",
+          "spec": {
+            "turn": 0,
+            "min_chars": 60,
+            "any": [
+              "scatter",
+              "atmosphere",
+              "rayleigh",
+              "sunlight"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "probe-sleep",
+      "category": "coherence",
+      "passed": true,
+      "replies": [
+        "1. Create a relaxing bedtime routine: Go to bed at the same time every night and avoid screens for at least an hour before bed.\n2. Exercise regularly: Regular physical activity can help reduce stress and improve sleep quality.\n3. Avoid caffeine and alcohol close to bedtime: These substances can disrupt sleep patterns."
+      ],
+      "checks": [
+        {
+          "turn": 0,
+          "passed": true,
+          "reason": "",
+          "reply": "1. Create a relaxing bedtime routine: Go to bed at the same time every night and avoid screens for at least an hour before bed.\n2. Exercise regularly: Regular physical activity can help reduce stress and improve sleep quality.\n3. Avoid caffeine and alcohol close to bedtime: These substances can disrupt sleep patterns.",
+          "spec": {
+            "turn": 0,
+            "min_chars": 80,
+            "any": [
+              "sleep",
+              "bed",
+              "rest",
+              "routine"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "case_summary": {
+    "passed": 6,
+    "total": 6,
+    "by_category": {
+      "coherence": {
+        "passed": 6,
+        "total": 6
+      }
+    }
+  },
+  "elapsed_seconds": 15.7
+}

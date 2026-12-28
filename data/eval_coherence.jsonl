@@ -1,0 +1,6 @@
+{"id": "probe-what-can", "category": "coherence", "turns": ["What can you do"], "checks": [{"turn": 0, "min_chars": 40, "any": ["answer", "fact", "stor", "advice", "help"]}]}
+{"id": "probe-story", "category": "coherence", "turns": ["Write a story"], "checks": [{"turn": 0, "min_chars": 200}]}
+{"id": "probe-python", "category": "coherence", "turns": ["How do I learn Python?"], "checks": [{"turn": 0, "min_chars": 80, "any": ["python", "programming", "coding", "code"]}]}
+{"id": "probe-dog", "category": "coherence", "turns": ["Explain what a dog is."], "checks": [{"turn": 0, "min_chars": 60, "any": ["mammal", "canine", "domesticated", "pet", "animal"]}]}
+{"id": "probe-sky", "category": "coherence", "turns": ["Why is the sky blue?"], "checks": [{"turn": 0, "min_chars": 60, "any": ["scatter", "atmosphere", "rayleigh", "sunlight"]}]}
+{"id": "probe-sleep", "category": "coherence", "turns": ["Give me three tips to sleep better."], "checks": [{"turn": 0, "min_chars": 80, "any": ["sleep", "bed", "rest", "routine"]}]}

@@ -12,6 +12,8 @@ start_chat.terminal
 data/*
 !data/eval_cases.jsonl
 !data/eval_memory.jsonl
+!data/eval_cases_v2.jsonl
+!data/eval_coherence.jsonl
 
 # Only the final checkpoint ships; intermediate weights and training states stay local.
 checkpoints/*
