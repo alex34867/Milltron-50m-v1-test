@@ -1,0 +1,11 @@
+{
+  "release": "Milltron-50M-1.1-test",
+  "asset": "Milltron-50M-1.1-test-windows-x64.zip",
+  "job_status": "success",
+  "build": "success",
+  "smoke": "success",
+  "publish": "success",
+  "commit": "86f2851c3ce4b407e2a12bb1edaf52a46808db51",
+  "run_id": "52317108464",
+  "run_url": "https://github.com/alex34867/Milltron-50m-v1-test/actions/runs/52317108464"
+}
