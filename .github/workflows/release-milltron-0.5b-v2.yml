@@ -1,0 +1,148 @@
+name: Publish Milltron-0.5B-V2 release
+
+on:
+  push:
+    tags:
+      - "Milltron-0.5B-V2"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  RELEASE_TAG: Milltron-0.5B-V2
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      HF_HUB_DISABLE_XET: "1"
+    steps:
+      - name: Check out the tagged commit
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install CPU PyTorch and Qwen runtime
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.16.0
+          python -m pip install transformers==5.27.1 peft==0.22.0 accelerate==1.16.0
+
+      - name: Build Milltron-0.5B-V2 release assets
+        id: build
+        run: |
+          python -m finetune.build_release_v2 \
+            --out dist \
+            --adapter finetune/adapters/Milltron-0.5B-V2
+
+      - name: Verify packaged files
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, zipfile
+          from pathlib import Path
+          out=Path('dist')
+          manifest=json.loads((out/'release_manifest.json').read_text())
+          assert manifest['model']=='Milltron-0.5B-V2'
+          names={item['name'] for item in manifest['assets']}
+          assert names=={'Milltron-0.5B-V2-deploy.zip','Milltron-0.5B-V2.safetensors','Milltron-0.5B-V2-LoRA.zip'}
+          with zipfile.ZipFile(out/'Milltron-0.5B-V2-deploy.zip') as z:
+              entries=set(z.namelist())
+              for needed in [
+                  'Milltron-0.5B-V2/README.md',
+                  'Milltron-0.5B-V2/finetune/qwen_chat.py',
+                  'Milltron-0.5B-V2/finetune/adapters/Milltron-0.5B-V2/adapter_model.safetensors',
+                  'Milltron-0.5B-V2/checkpoints/Milltron-0.5B-V2/model.safetensors',
+                  'Milltron-0.5B-V2/checkpoints/Milltron-0.5B-V2/config.json',
+                  'Milltron-0.5B-V2/data/eval_cases_v2.jsonl',
+              ]:
+                  assert needed in entries, needed
+              print('deploy entries:', len(entries))
+          print((out/'SHA256SUMS.txt').read_text())
+          print(json.dumps(manifest, indent=2))
+          PY
+
+      - name: Create a new GitHub Release without touching the 1.1 Release
+        id: publish
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "Release $RELEASE_TAG already exists; refusing to overwrite." >&2
+            exit 1
+          fi
+          gh release create "$RELEASE_TAG" \
+            "dist/Milltron-0.5B-V2-deploy.zip" \
+            "dist/Milltron-0.5B-V2.safetensors" \
+            "dist/Milltron-0.5B-V2-LoRA.zip" \
+            "dist/SHA256SUMS.txt" \
+            --title "$RELEASE_TAG" \
+            --notes-file RELEASE_NOTES_Milltron-0.5B-V2.md \
+            --target "$GITHUB_SHA"
+
+      - name: Verify both releases exist
+        id: verify
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release view Milltron-50M-1.1-test \
+            --json name,url,isDraft,isPrerelease,assets > old-release.json
+          gh release view "$RELEASE_TAG" \
+            --json name,tagName,url,isDraft,isPrerelease,assets > new-release.json
+          python - <<'PY'
+          import json
+          old=json.load(open('old-release.json'))
+          new=json.load(open('new-release.json'))
+          print('old release:', old['name'], [a['name'] for a in old['assets']])
+          print('new release:', new['name'], [(a['name'], a['size']) for a in new['assets']])
+          assert old['name']=='Milltron-50M-1.1-test'
+          assert new['name']=='Milltron-0.5B-V2'
+          old_names={a['name'] for a in old['assets']}
+          assert {'Milltron-50M-1.1-test-deploy.zip','Milltron-50M-1.1-test-windows-x64.zip','Milltron-50M-1.1-test.best.pt'}.issubset(old_names)
+          new_names={a['name'] for a in new['assets']}
+          assert {'Milltron-0.5B-V2-deploy.zip','Milltron-0.5B-V2.safetensors','Milltron-0.5B-V2-LoRA.zip','SHA256SUMS.txt'}.issubset(new_names)
+          print('verified: old 1.1 assets preserved; new V2 assets uploaded')
+          PY
+
+      - name: Record release status branch
+        if: always()
+        shell: bash
+        env:
+          JOB_STATUS: ${{ job.status }}
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+          PUBLISH_OUTCOME: ${{ steps.publish.outcome }}
+        run: |
+          set -euo pipefail
+          branch="milltron-0.5b-v2-status-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git checkout -B "$branch" origin/main
+          cat > MILLTRON_0_5B_V2_STATUS.json <<EOF
+          {
+            "release": "${RELEASE_TAG}",
+            "job_status": "${JOB_STATUS}",
+            "build": "${BUILD_OUTCOME}",
+            "publish": "${PUBLISH_OUTCOME}",
+            "commit": "${GITHUB_SHA}",
+            "run_id": "${GITHUB_RUN_ID}",
+            "run_url": "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}",
+            "release_url": "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/releases/tag/${RELEASE_TAG}"
+          }
+          EOF
+          cp old-release.json MILLTRON_50M_1_1_RELEASE_BEFORE_V2.json 2>/dev/null || true
+          cp new-release.json MILLTRON_0_5B_V2_RELEASE_ASSETS.json 2>/dev/null || true
+          git add MILLTRON_0_5B_V2_STATUS.json
+          if [ -f MILLTRON_50M_1_1_RELEASE_BEFORE_V2.json ]; then git add MILLTRON_50M_1_1_RELEASE_BEFORE_V2.json; fi
+          if [ -f MILLTRON_0_5B_V2_RELEASE_ASSETS.json ]; then git add MILLTRON_0_5B_V2_RELEASE_ASSETS.json; fi
+          git commit -m "Record Milltron-0.5B-V2 release status: ${JOB_STATUS}"
+          git push origin "HEAD:${branch}"

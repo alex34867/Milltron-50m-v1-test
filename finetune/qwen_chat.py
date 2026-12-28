@@ -13,7 +13,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--model",
-        default="checkpoints/milltron-500m-v2-test",
+        default="checkpoints/Milltron-0.5B-V2",
         help="standalone merged model directory",
     )
     parser.add_argument("--base", default="Qwen/Qwen2.5-0.5B-Instruct")
@@ -70,7 +70,7 @@ def main() -> None:
     if args.prompt is not None:
         print(reply(args.prompt))
         return
-    print("Milltron 0.5B v2 (Qwen2.5-0.5B + LoRA). Type /help, /reset or /exit.")
+    print("Milltron-0.5B-V2 (Qwen2.5-0.5B + LoRA). Type /help, /reset or /exit.")
     while True:
         try:
             user_text = input("You: ").strip()

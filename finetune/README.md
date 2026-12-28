@@ -1,8 +1,12 @@
-# Milltron 500M v2 实验候选
+# Milltron-0.5B-V2
 
 2026-12-28：50M v1 在用户反馈“前言不搭后语”后，增加了这个 **0.5B** 候选。
 它基于 `Qwen2.5-0.5B-Instruct`（Apache-2.0）做 LoRA 微调，**不是从零训练**；
 50M v1 和 `Milltron-50M-1.1-test` Release 都保持不变。
+
+已作为独立 GitHub Release
+[Milltron-0.5B-V2](https://github.com/alex34867/Milltron-50m-v1-test/releases/tag/Milltron-0.5B-V2)
+发布，包含 deploy zip、合并权重、LoRA 适配器和 SHA256 校验和。
 
 ## 结果
 
@@ -10,7 +14,7 @@
   （50M v1 为 2/6）。
 - 47 项记忆压测：**47/47**（50M v1 为 34/47）。
 - 原 39 项常设检查：**38/39**；唯一失败是旧 `identity-size` 仍断言 50M 参数。
-  500M v2 正确回答约 5 亿参数，所以 `data/eval_cases_v2.jsonl` 仅把这一项改成
+  Milltron-0.5B-V2 正确回答约 5 亿参数，所以 `data/eval_cases_v2.jsonl` 仅把这一项改成
   500M 预期，其余检查完全不变，得 **39/39**。
 - 合并后模型参数量：494,032,768；LoRA 可训练参数 8,798,208。
 
@@ -34,8 +38,10 @@
    自伤求助、无聊、时间、能力说明的 correction 集训练 300 步（`qwen_lora_v4`）。
    0.5B 在 8 GB M1 上训练时用 `batch=4`、长度上限 256、梯度检查点，需分阶段
    保存，避免 MPS 连续训练后的内存压力。
-4. 取 `checkpoints/qwen_lora_v4/checkpoint-0300`，合并 LoRA 保存成
-   `checkpoints/milltron-500m-v2-test/`（约 953 MB，未提交 Git）。
+4. 取 `checkpoints/qwen_lora_v4/checkpoint-0300`（对外提供的持久副本在
+   `finetune/adapters/Milltron-0.5B-V2/`），合并 LoRA 保存成
+   `checkpoints/Milltron-0.5B-V2/`（约 953 MB，未提交 Git）；2026-12-28 的
+   独立 Release 也发布了合并权重和 deploy zip。
 
 ## 运行
 
@@ -49,14 +55,14 @@ python -m pip install -r finetune/requirements.txt
 
 ```bash
 python -m finetune.qwen_chat \
-  --model checkpoints/milltron-500m-v2-test
+  --model checkpoints/Milltron-0.5B-V2
 ```
 
 单轮：
 
 ```bash
 python -m finetune.qwen_chat \
-  --model checkpoints/milltron-500m-v2-test \
+  --model checkpoints/Milltron-0.5B-V2 \
   --prompt "Write a story" --max-new-tokens 256
 ```
 
@@ -65,14 +71,14 @@ python -m finetune.qwen_chat \
 ```bash
 python -m finetune.qwen_chat \
   --base <Qwen2.5-0.5B-Instruct 快照目录> \
-  --adapter checkpoints/qwen_lora_v4/checkpoint-0300
+  --adapter finetune/adapters/Milltron-0.5B-V2
 ```
 
 复测：
 
 ```bash
 python -m finetune.evaluate_qwen \
-  --model checkpoints/milltron-500m-v2-test \
+  --model checkpoints/Milltron-0.5B-V2 \
   --cases data/eval_cases_v2.jsonl \
   --report reports/evaluation-qwen-v2.json
 ```

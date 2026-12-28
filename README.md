@@ -13,24 +13,27 @@
 > 这是一个教学/实验性质的 50M 小模型，不是通用聊天助手。请先读
 > [已知限制](#已知限制)。
 
-> **2026-12-28 更新 — Milltron 500M v2（实验候选）**：针对 50M 版跑题、前言不搭后语
+> **2026-12-28 更新 — Milltron-0.5B-V2（新发布）**：针对 50M 版跑题、前言不搭后语
 > 的问题，新增 0.5B 版（基于 Qwen2.5-0.5B-Instruct 的 LoRA 微调）。它会直接回答
 > “What can you do”，也能按 “Write a story” 写出完整故事。截图中的 6 项连贯性
 > 检查 6/6（50M 版 2/6），47 项记忆压测 47/47（50M 版 34/47），更新后的 39 项
 > 常设检查 39/39。详细说明见 [finetune/README.md](finetune/README.md)。
-> **它还没有替换下面介绍的 1.1 Release，也不在现有的两个部署 zip 里。**
+> 它已作为独立 Release
+> [Milltron-0.5B-V2](https://github.com/alex34867/Milltron-50m-v1-test/releases/tag/Milltron-0.5B-V2)
+> 发布；原来的 `Milltron-50M-1.1-test` Release 和它的附件都保持不变。
 
-## Milltron 500M v2 实验版
+## Milltron-0.5B-V2 实验版
 
 - **参数**：494,032,768（约 0.5B），基础模型为 Qwen2.5-0.5B-Instruct（Apache-2.0）。
 - **方式**：在冻结底座上做 LoRA（r=16，8,798,208 个可训练参数）微调，再合并 LoRA；
   不是从零训练，也不是 50M 架构的放大版。
 - **数据**：Qwen2.5 的原始预训练数据之外，微调使用 Alpaca、本仓库合成对话、
   真实名字/偏好记忆任务和人工安全/能力/限制说明。
-- **没有覆盖旧版**：`checkpoints/milltron-500m-v2-test/` 约 953 MB，保存在本地，
-  没有提交到 Git，也没有进入 `Milltron-50M-1.1-test` 的 Release 附件。
+- **发布位置**：独立 Release `Milltron-0.5B-V2` 提供 deploy zip、合并权重和
+  LoRA 适配器。本地合并目录 `checkpoints/Milltron-0.5B-V2/` 约 953 MB，权重
+  文件不进入 Git 历史，也没有进入 `Milltron-50M-1.1-test` 的 Release 附件。
 
-| 检查 | 50M v1 | 500M v2 |
+| 检查 | 50M v1 | Milltron-0.5B-V2 |
 |---|---:|---:|
 | 截图相关的连贯性检查 | 2/6 | **6/6** |
 | 47 项记忆压力测试 | 34/47 | **47/47** |
@@ -38,14 +41,14 @@
 | 更新型号规模断言后的 39 项 | — | **39/39** |
 
 旧 39 项检查中唯一失败的是 `identity-size`：它仍然要求模型回答“50 million parameters”。
-500M v2 已正确回答“约 500 million parameters”，因此 `data/eval_cases_v2.jsonl`
+Milltron-0.5B-V2 已正确回答“约 500 million parameters”，因此 `data/eval_cases_v2.jsonl`
 只把这一项改成了 0.5B 的预期，其余检查不变。
 
 本地运行（需要 transformers/peft）：
 
 ```bash
 python -m finetune.qwen_chat \
-  --model checkpoints/milltron-500m-v2-test --prompt "What can you do"
+  --model checkpoints/Milltron-0.5B-V2 --prompt "What can you do"
 ```
 
 完整训练与评测命令见 [finetune/README.md](finetune/README.md)。
@@ -56,8 +59,8 @@ python -m finetune.qwen_chat \
 运行；有 Apple Silicon MPS 或 NVIDIA CUDA 时会自动使用。仓库当前是私有仓库，
 下载前需要登录有访问权限的 GitHub 账号。
 
-当前 [GitHub Release](https://github.com/alex34867/Milltron-50m-v1-test/releases/tag/Milltron-50M-1.1-test)
-提供两个部署附件：
+[Milltron-50M-1.1-test Release](https://github.com/alex34867/Milltron-50m-v1-test/releases/tag/Milltron-50M-1.1-test)
+仍提供两个 50M 部署附件（0.5B V2 的附件在上面的独立 Release）：
 
 - `Milltron-50M-1.1-test-deploy.zip`：macOS/Linux 部署包（需要系统已安装 Python）。
 - `Milltron-50M-1.1-test-windows-x64.zip`：Windows 10/11 64 位便携版，已捆绑
@@ -259,7 +262,7 @@ checkpoint 是单个文件，包含 fp16 权重、模型配置、BPE 分词器�
 
 ## 数据与训练
 
-以下是 50M v1 的训练设置；500M v2 见 [finetune/README.md](finetune/README.md)。
+以下是 50M v1 的训练设置；Milltron-0.5B-V2 见 [finetune/README.md](finetune/README.md)。
 
 训练语料是英文，混合了以下来源：
 
@@ -406,9 +409,9 @@ python -m chatlm.evaluate \
   DailyDialog 的许可是 **CC BY-NC-SA 4.0**（署名—非商业性使用—相同方式共享）。
 - **英文名字词表**（仅用于记忆强化的自然名字数据）：Moby Word List,
   Project Gutenberg eBook 3201，<https://www.gutenberg.org/ebooks/3201>。
-- **Qwen2.5-0.5B-Instruct**（500M v2 的底座）：Alibaba Qwen，Apache-2.0；
+- **Qwen2.5-0.5B-Instruct**（Milltron-0.5B-V2 的底座）：Alibaba Qwen，Apache-2.0；
   <https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct>。
-- **Alpaca 指令数据**（500M v2 的通用指令微调数据）：Stanford Alpaca，
+- **Alpaca 指令数据**（Milltron-0.5B-V2 的通用指令微调数据）：Stanford Alpaca，
   CC BY-NC 4.0；<https://github.com/tatsu-lab/stanford_alpaca>。与 DailyDialog
   一样，数据只允许非商业使用。
 - 源代码按 [LICENSE](LICENSE) 中的 MIT 许可提供。DailyDialog 数据以及使用它
@@ -429,7 +432,7 @@ chatlm/
   build_data.py       DailyDialog 清洗、分词器训练、数据打包
   memory_tasks.py     上下文名字/偏好记忆任务生成器
   build_memory_data.py 记忆专用 SFT 数据打包入口
-  finetune/           500M v2 的 Qwen LoRA 数据、训练、评估和聊天入口
+  finetune/           Milltron-0.5B-V2 的 Qwen LoRA 数据、训练、评估和聊天入口
   train.py            AdamW、cosine 学习率、验证与 checkpoint
   checkpoint.py       单文件 checkpoint（权重 + 配置 + 分词器）
   chat.py             交互式终端聊天
@@ -437,7 +440,7 @@ chatlm/
 configs/              模型与各训练阶段配置
 data/eval_cases.jsonl 留出评测对话（关键词检查）
 data/eval_memory.jsonl 47 项记忆压力测试
-data/eval_cases_v2.jsonl 500M v2 的 39 项常设检查
+data/eval_cases_v2.jsonl Milltron-0.5B-V2 的 39 项常设检查
 data/eval_coherence.jsonl 6 项图文反馈相关连贯性检查
 checkpoints/milltron-50m-v1-test.best.pt  最终权重
 reports/              最终评测报告
